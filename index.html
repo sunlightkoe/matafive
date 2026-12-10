@@ -118,7 +118,7 @@
         </svg>
       </div>
       <span class="font-bold tracking-wide text-slate-800" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</span>
-      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200" data-i18n="versionTag">大師正式版 V2.5</span>
+      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200" data-i18n="versionTag">大師正式版 V2.8</span>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <!-- 繁中 / 简中 / English 三語系一鍵切換 -->
@@ -142,7 +142,7 @@
             AI168｜MATA五行知命系統
           </h1>
           <p class="mt-1.5 text-sm sm:text-base text-slate-600">
-            結合東方五行智慧與現代行動心理學 · 專屬生命藍圖、流年運勢與保健調理導航
+            以東方五行傳統文化為靈感 · 專屬生命藍圖、流年運勢與保健調理導航
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -155,7 +155,7 @@
         </div>
       </div>
 
-      <form id="calcForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+      <div class="mt-5 grid sm:grid-cols-2 gap-3"><label class="text-sm font-bold text-slate-700"><span id="profileSelectLabel">選擇分析對象</span><select id="profileSelect" class="block w-full mt-1 p-3 border rounded-xl bg-white" onchange="chooseProfile(this.value)"></select></label><label class="text-sm font-bold text-slate-700"><span id="profileSearchLabel">搜尋已儲存人物</span><input id="profileSearch" class="block w-full mt-1 p-3 border rounded-xl" oninput="refreshPicker()" placeholder="Mata"></label></div><form id="calcForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
         <div class="lg:col-span-3">
           <label for="userName" class="block text-xs font-bold text-slate-600 mb-1.5">姓名或暱稱（選填）</label>
           <input id="userName" type="text" placeholder="例如：陳小姐 / 貴賓" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
@@ -213,7 +213,7 @@
     <!-- 底部品牌聲明與多功能分享／列印工具列 -->
     <footer class="mt-12 pt-6 border-t border-slate-300/70 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <div>
-        <strong class="text-slate-700" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</strong> · <span data-i18n="footerNote">結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。</span>
+        <strong class="text-slate-700" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</strong> · <span data-i18n="footerNote">以東方五行傳統文化為靈感，協助你認識自我優勢、順應流年節奏。</span>
       </div>
       <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
         <button type="button" onclick="shareReportSummary()" class="px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-300 hover:bg-teal-100 text-teal-900 font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5">
@@ -232,6 +232,8 @@
   <!-- 輕量提示氣泡（取代 alert，支援複製成功與操作提示） -->
   <div id="toastMsg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold shadow-2xl border border-amber-400/40 transition-all"></div>
 
+<nav id="bottomNav" class="no-print fixed bottom-0 inset-x-0 z-40 bg-white/95 border-t border-slate-200 shadow-lg flex" style="padding-bottom:env(safe-area-inset-bottom)"></nav>
+<style>body{padding-bottom:90px!important}#toastMsg{bottom:90px}#bottomNav{justify-content:center}#bottomNav button{max-width:150px}@media print{#bottomNav{display:none!important}}</style>
 <script>
 // ==================== 0. 多語系（繁中 / 简中 / EN）與分享・全套列印引擎 ====================
 let currentLang = 'zh-TW';
@@ -239,16 +241,16 @@ let currentLang = 'zh-TW';
 const I18N = {
   'zh-TW': {
     brandTitle: 'AI168 ｜ MATA五行知命系統',
-    versionTag: '大師正式版 V2.5',
+    versionTag: '大師正式版 V2.8',
     shareSiteBtn: '分享網站',
     shareReportBtn: '分享我的命盤報告',
     printAllBtn: '列印完整報告（①～④全套）',
-    footerNote: '結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。',
-    tabs: ["① 大師看性格與天賦", "② 十三宮與人生軌跡", "③ 流年・流月・流日", "④ 五行體質與保健處方", "⑤ 雙人關係合盤互動"]
+    footerNote: '以東方五行傳統文化為靈感，協助你認識自我優勢、順應流年節奏。',
+    tabs: ["① 大師看性格與天賦", "② 十三宮與人生軌跡", "③ 流年・流月・流日", "④ 五行文化與日常保養", "⑤ 雙人關係合盤互動"]
   },
   'zh-CN': {
     brandTitle: 'AI168 ｜ MATA五行知命系统',
-    versionTag: '大师正式版 V2.5',
+    versionTag: '大师正式版 V2.8',
     shareSiteBtn: '分享网站',
     shareReportBtn: '分享我的命盘报告',
     printAllBtn: '打印完整报告（①～④全套）',
@@ -257,7 +259,7 @@ const I18N = {
   },
   'en': {
     brandTitle: 'AI168 | MATA Five-Element Life Matrix',
-    versionTag: 'Master Edition V2.5',
+    versionTag: 'Master Edition V2.8',
     shareSiteBtn: 'Share Site',
     shareReportBtn: 'Share My Report',
     printAllBtn: 'Print Full Report (Parts 1–4)',
@@ -434,7 +436,7 @@ function shareReportSummary() {
   const shareUrl = window.location.href.split('#')[0];
 
   let summary = `🔮【AI168｜MATA五行知命專屬報告】\n` +
-    `👤 命主：${uName}\n` +
+    `👤 命主：${esc(uName)}\n` +
     `✨ 核心主性格：${b.codes['主性格']}（${b.main}號${mainPersonLabel(b.main)} · 五行屬${b.balance[0].element}）\n` +
     `⚡ 三萬倍隱藏王牌：${b.codes['隱藏號']}\n` +
     `💫 潛意識本源夢想：${b.dream}號（${DB.dream[b.dream][0]}）\n` +
@@ -446,7 +448,7 @@ function shareReportSummary() {
   if (currentLang === 'zh-CN') summary = toSimplified(summary);
 
   if (navigator.share) {
-    navigator.share({ title: `${uName} 的 AI168 五行知命報告`, text: summary }).catch(() => {});
+    navigator.share({ title: `${esc(uName)} 的 AI168 五行知命報告`, text: summary }).catch(() => {});
   } else {
     copyTextSafe(summary, '✅ 專屬命盤摘要報告已複製！可直接貼給好友或顧問');
   }
@@ -479,7 +481,7 @@ function printFullReport() {
     <div class="p-6 border-b-2 border-teal-800 mb-6 flex items-center justify-between">
       <div>
         <div class="text-xs font-bold text-teal-800 tracking-widest">AI168 ｜ MATA五行知命系統 · 專屬完整報告書</div>
-        <h1 class="font-serif-tc text-2xl font-black text-slate-900 mt-1">${uName} 的生命密碼與五行健康全息解析</h1>
+        <h1 class="font-serif-tc text-2xl font-black text-slate-900 mt-1">${esc(uName)} 的生命密碼與五行健康全息解析</h1>
         <div class="text-xs text-slate-600 mt-1">出生日期：${$('birthDate').value} ｜ 查詢基準日：${state.queryStr} ｜ 報告包含：①性格天賦 ②十三宮軌跡 ③流年流月流日 ④五行保健處方${state.partnerChart ? ' ⑤雙人關係合盤' : ''}</div>
       </div>
       <div class="text-right text-xs font-bold text-amber-800">AI168 專屬智庫<br>知命 · 知時 · 知行</div>
@@ -851,7 +853,7 @@ function calcChart(y, m, d, overrideYear = null, isLateZi = false, parentM = 0, 
   const b = R(m + parentM);
   const c = R(a + b);
   const dd = R(Math.floor(y / 100));
-  const e = (y % 100 === 0) ? 5 : R(y % 100);
+  const e = (y === 2000) ? 5 : R(y % 100);
   const f = R(dd + e);
   const g = R(c + f);
   const h = R(c + g);
@@ -894,9 +896,9 @@ function calcChart(y, m, d, overrideYear = null, isLateZi = false, parentM = 0, 
     const standard = standards[offset];
     const diff = count - standard;
     let status = '平衡';
-    if (count === 0) status = '極低';
-    else if (diff <= -2) status = '偏弱';
-    else if (diff >= 2) status = '偏旺';
+    if (count <= (offset === 0 ? 1 : 0)) status = '極低';
+    else if (diff < 0) status = '偏弱';
+    else if (diff > 0) status = '偏旺';
     return { element: el, count, standard, diff, status };
   });
 
@@ -907,12 +909,13 @@ function calcChart(y, m, d, overrideYear = null, isLateZi = false, parentM = 0, 
 
 // ==================== 3. 畫面狀態與互動控制器 ====================
 const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const TABS = [
   "① 大師看性格與天賦",
   "② 十三宮與人生軌跡",
   "③ 流年・流月・流日",
-  "④ 五行體質與保健處方",
+  "④ 五行文化與日常保養",
   "⑤ 雙人關係合盤互動"
 ];
 
@@ -1030,8 +1033,8 @@ function runCalculation() {
   const flowYear = qArr[1] >= 10 ? qArr[0] + 1 : qArr[0];
   const yearChart = calcChart(bArr[0], bArr[1], bArr[2], flowYear, mode === 1, pM, pD);
   // 流月與流日獨立運算
-  const monthChart = calcChart(qArr[0], qArr[1], bArr[2], null, false, 0, 0);
-  const dayChart = calcChart(qArr[0], qArr[1], qArr[2], null, false, 0, 0);
+  const monthChart = calcChart(flowYear, yearChart.v.B + qArr[1], yearChart.v.A);
+  const dayChart = calcChart(flowYear, yearChart.v.B + qArr[1], yearChart.v.A + qArr[2]);
 
   state.base = base;
   state.yearChart = yearChart;
@@ -1047,7 +1050,7 @@ function runCalculation() {
   banner.classList.remove('hidden');
   banner.innerHTML = `
     <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-      <span class="font-bold text-slate-900">👤 ${uName} 的專屬命盤</span>
+      <span class="font-bold text-slate-900">👤 ${esc(uName)} 的專屬命盤</span>
       <span class="text-slate-400">|</span>
       <span>主性格：<strong class="text-teal-800">${base.codes['主性格']}（${mainPersonLabel(base.main)} · 五行屬${base.balance[0].element}）</strong></span>
       <span class="text-slate-400">|</span>
@@ -1152,6 +1155,7 @@ function renderSpecialAlerts(b) {
 
 function renderNav() {
   const tabLabels = (I18N[currentLang] && I18N[currentLang].tabs) ? I18N[currentLang].tabs : TABS;
+  updateBottomNav();
   $('mainNav').innerHTML = tabLabels.map((title, idx) => {
     const active = state.activeTab === idx;
     return `
@@ -1164,7 +1168,7 @@ function renderNav() {
         ${title}
       </button>
     `;
-  }).join('');
+  }).join('') + '<button onclick="switchTab(5)" class="px-4 py-2.5 rounded-2xl bg-white border text-sm font-bold">我的</button>';
 }
 
 function switchTab(idx) {
@@ -1179,8 +1183,34 @@ function switchPeriodSub(sub) {
 }
 
 // ==================== 4. 各分頁渲染邏輯 ====================
+
+// V2.9：教材主題與實務綜合解讀；不改動排盤公式。
+const palaceReadings = [
+ ['自主承接','自主性與承擔能力較突出，留意過度堅持己見。','容易受外界意見影響，宜建立自己的決策標準。','自主與接受協助之間較能取得平衡。','優先建立自主決策與承接責任的能力，不必一次承擔過多。'],
+ ['子女與當下現金流','現金流與資源運用是突出的主題，宜兼顧家庭分工及支出。','宜重視收入穩定與家庭溝通，不宜只追求收入規模。','適合維持收入、支出與家庭責任的平衡。','宜優先建立基本收支管理及家庭支持安排。'],
+ ['事業與伴侶','事業投入與伴侶關係都是重要主題，留意工作擠壓相處時間。','宜累積專業、穩定方向，並清楚表達伴侶間的期待。','適合兼顧專業發展與伴侶合作。','宜從小規模、可持續的工作安排與關係溝通開始。'],
+ ['職場表現與官鬼宮','教材重視被看見的機會；適度展現成果，避免過度謙讓。','宜累積可見成果，建立清楚的職場分工與支持。','適合穩定累積成果並適時爭取表現機會。','宜重視職場支持、工作界線與日常生活安排。'],
+ ['父母、貴人與未來財庫','教材象徵外部支持與資源累積，宜珍惜支持並建立長期規劃。','宜主動表達需求，留意長期儲蓄與家庭付出的界線。','教材提醒主動開口求助，並持續累積資源。','宜建立獨立的支持網絡及長期財務備援。']
+];
+function palaceText(item,i){return palaceReadings[i][({'偏旺':1,'偏弱':2,'平衡':3,'極低':4})[item.status]||3]}
+function crossAnalysis(b){
+ const [a,c,w,o,f]=b.balance, miss=n=>b.missing.includes(n), low=x=>x.diff<0, high=x=>x.diff>0;
+ const person=DB.people.find(p=>p.number===b.main);
+ const wealth=high(c)&&high(f)?'現金流與長期累積皆是突出主題，宜將收入轉成可保留的資產。':high(c)&&low(f)?'現金流突出但財庫偏弱，重點是守財而非只擴大收入。':low(c)&&high(f)?'現金流偏弱而財庫突出，重點是穩定收入並維持長期累積。':low(c)&&low(f)?'現金流與財庫均偏弱，宜同時建立收入來源及儲蓄紀律。':`現金流${c.status}、財庫${f.status}，宜分別管理收入與長期累積。`;
+ return [
+ ['性格與承接力',`${b.main} 號「${person.label}」的傳統特質為${person.positive}；自身${a.count}顆（${a.status}）。${palaceText(a,0)}${low(a)&&b.balance.slice(1).some(high)?'其他宮位較突出時，教材以「小馬拉大車」比喻承接力與機會不對稱；宜先建立能力與支援。':''}${miss(1)?'缺1的自主決策主題亦值得留意。':''}`],
+ ['事業與成果',`${palaceText(w,2)}${miss(5)?'缺5的方向定力主題與事業宮應一併看待，重大轉向前宜驗證方向。':''}${miss(9)?'缺9的成果收尾主題提醒你明確約定交付與成果歸屬。':''}${miss(3)?'缺3則宜把構想拆成可執行的步驟。':''}`],
+ ['財富結構',wealth+(low(a)?' 自身偏低時，先提升承接能力。':'')+(miss(4)?' 缺4的規劃主題提醒你建立預算與儲蓄制度。':'')+(miss(6)?' 缺6的資源分配主題提醒你兼顧自身需求。':'')],
+ ['人際與支持',`${palaceText(f,4)}${palaceText(o,3)}${miss(7)?'缺7與貴人主題同時參考，宜主動建立可靠的支持網絡。':''}${miss(2)?'缺2的表達主題提醒你在溝通時兼顧對方感受。':''}`],
+ ['情緒與行動',`${miss(3)?(miss(8)?'3與8皆缺：教材以情緒累積作為提醒。':'缺3而有8：教材以延後反應作為提醒。'):(miss(8)?'有3而缺8：教材以反應快速作為提醒。':'3與8皆有：教材提醒留意不同情境下的情緒反應。')} 宜以實際經驗檢視，並保留適當的情緒整理時間。`]
+ ];
+}
+function analysisCard(title,items){return `<section class="card-25d rounded-3xl p-6 sm:p-8 my-4"><h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-4">${title}</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-3">${items.map(([t,d])=>`<article class="rounded-2xl bg-slate-50 border border-slate-200 p-4"><h3 class="font-bold text-teal-900 mb-2">${t}</h3><p class="text-sm leading-relaxed text-slate-700">${d}</p></article>`).join('')}</div><p class="text-xs text-slate-500 mt-4">依傳統數易教材主題綜合整理，實務建議非科學預測或醫療、財務判定。</p></section>`}
+function periodCross(){const b=state.base,y=state.yearChart,m=state.monthChart,d=state.dayChart;return analysisCard('本命 × 流年 × 流月 × 流日', [['年度方向',DB.year[y.main][1]+(b.missing.includes(y.main)?' 此年度主號亦是本命缺數，可將相關能力列為練習重點。':'')],['本月重點',DB.month[m.main][1]],['今日行動',DB.day[d.main][1]],['本命與年度宮位',b.balance.map((x,i)=>`${palaceReadings[i][0]}：本命${x.status}／流年${y.balance[i].status}`).join('；')+'。以年度規劃與日常行動為參考，不預測事件。']]);}
+
 function renderMain() {
   const out = $('reportOutput');
+  if (state.activeTab === 5) { out.innerHTML = renderProfiles(); return; }
   if (!state.base) {
     const welcomeHtml = `
       <div class="card-25d rounded-3xl p-8 sm:p-12 text-center">
@@ -1201,9 +1231,10 @@ function renderMain() {
   let html = '';
   if (state.activeTab === 0) html = renderTabPersonality();
   else if (state.activeTab === 1) html = renderTabPositionsAndStages();
-  else if (state.activeTab === 2) html = renderTabPeriods();
+  else if (state.activeTab === 2) html = periodCross()+renderTabPeriods();
   else if (state.activeTab === 3) html = renderTabHealthRx();
   else if (state.activeTab === 4) html = renderTabCompatibility();
+  else if (state.activeTab === 5) html = renderProfiles();
 
   out.innerHTML = currentLang === 'zh-CN' ? toSimplified(html) : html;
 }
@@ -1218,11 +1249,7 @@ function renderTabPersonality() {
   const hiddenText = DB.code[hiddenCode] || "這組隱藏密碼蘊含著你平時不輕易顯露的深層智慧與爆發力，在關鍵時刻總能幫助你化險為夷、逆轉勝出。";
 
   // 缺數直接斷語卡片
-  const missingHtml = b.missing.length === 0
-    ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
-         <strong>🎉 恭喜！你的先天內盤 1 至 9 號全數具足（無缺數）：</strong>你天生具備全方位的多元適應力與完整人格光譜，在各個領域都能快速上手並取得平衡。
-       </div>`
-    : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+  const missingHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
         ${b.missing.map(num => {
           const item = DB.missingDirect[num];
           return `
@@ -1238,6 +1265,8 @@ function renderTabPersonality() {
        </div>`;
 
   return `
+    ${dashboard(b)}
+    ${analysisCard("大師綜合人生解讀",crossAnalysis(b))}
     <!-- 2.5D 立體倒三角排盤圖 -->
     <div class="card-25d rounded-3xl p-5 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1349,12 +1378,13 @@ function renderTabPersonality() {
           <span>🔍</span> 先天命盤缺數解析（五福臨門與人生之坑）
         </h3>
         <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">
-          ${b.missing.length ? '先天缺少數字：' + b.missing.join('、') + ' 號' : '五福俱全 · 全數圓滿'}
+          ${'先天缺少數字：' + b.missing.join('、') + ' 號'}
         </span>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 mb-3">
         在五行數藝中，<strong>4（喜）、5（慶）、6（福）、7（祿）、9（壽）</strong> 合稱「五福臨門」。命盤缺少的數字就是人生最容易踩空的「先天之坑」，看懂就能提前逢山開路、遇水搭橋：
       </p>
+      <p class="p-4 rounded-2xl bg-amber-50 text-sm leading-relaxed mb-3">${missingSummary(b)}</p>
       ${missingHtml}
       ${renderSpecialAlerts(b)}
     </div>
@@ -1607,7 +1637,7 @@ function renderTabPeriods() {
       <!-- 三大行動建議卡 -->
       ${actionCards}
 
-      <!-- 當期重點密碼組合（事業、情感與家庭、團隊財庫） -->
+      ${sub === 'year' ? `<!-- 當期重點密碼組合（事業、情感與家庭、團隊財庫） -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
           <div class="text-xs font-bold text-teal-800 mb-1">💼 期間事業與合作（${c['事業過程2']}）</div>
@@ -1629,12 +1659,12 @@ function renderTabPeriods() {
           ▲ 上圖為【${sub === 'year' ? state.flowYear + '流年' : (sub === 'month' ? '當月流月' : '當日流日')}】專屬能量矩陣
         </div>
         ${renderDiagramSvg(chartObj)}
-      </div>
+      </div>` : ''}
     </div>
   `;
 }
 
-// 分頁 ④：五行體質與保健處方（最失衡 1 行 + 精準 2 款愛樂唯保健食品）
+// 分頁 ④：五行文化與日常保養（最失衡 1 行 + 精準 2 款愛樂唯保健食品）
 function renderTabHealthRx() {
   const b = state.base;
   const sorted = [...b.balance].sort((x, y) => {
@@ -1643,7 +1673,7 @@ function renderTabHealthRx() {
   });
   const priorityItem = sorted[0];
   const [elTrait, elColor, organFocus, elAdvice] = DB.element[priorityItem.element];
-  const rxProducts = DB.healthRx[priorityItem.element];
+  const rxProducts = DB.healthRx[priorityItem.element] || [];
 
   const rowsHtml = b.balance.map((item, idx) => {
     const pct = Math.min(100, Math.round((item.count / 6) * 100));
@@ -1654,7 +1684,7 @@ function renderTabHealthRx() {
         : item.status === '偏旺'
           ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
           : 'bg-emerald-100 text-emerald-800 border-emerald-200';
-    const roleLabel = ['自身核心', '生我・助力', '我生・付出', '我剋・掌控', '剋我・考驗'][idx];
+    const roleLabel = ['自身', '子女／錢財（當下現金流）', '事業／伴侶', '官鬼／疾病（傳統宮位）', '父母／貴人（未來財庫）'][idx];
 
     return `
       <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1691,35 +1721,36 @@ function renderTabHealthRx() {
         </span>
       </div>
       <p class="text-xs sm:text-sm text-slate-600 mb-5">
-        五行過低或失衡的部位，往往是日常生活中最需要細心呵護的身心弱點。大師為你找出最需要優先調理的關鍵能量：
+        以下為傳統五行象徵解讀，不代表器官功能、疾病風險或醫療診斷。偏旺代表該主題較突出，偏弱代表可多留意該主題。
       </p>
       <div class="space-y-2.5">${rowsHtml}</div>
+      ${analysisCard("五宮強弱與人生解讀",b.balance.map((x,i)=>[palaceReadings[i][0]+" · "+x.status,palaceText(x,i)]))}
     </div>
 
     <!-- 最關鍵 1 項五行失衡 + 精準 2 款保健食品處方 -->
     <div class="card-25d rounded-3xl p-6 sm:p-8 border-2 border-amber-300/80 bg-gradient-to-br from-white via-amber-50/30 to-teal-50/40">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold mb-3">
-        <span>🩺</span> 大師精準點破 · 最優先調理關鍵
+        <span>🩺</span> 傳統五行文化參考
       </div>
       <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-900 mb-2">
-        【五行屬${priorityItem.element} · ${priorityItem.status}】重點保養部位：${organFocus}
+        【五行屬${priorityItem.element} · ${priorityItem.status}】傳統象徵：${organFocus}
       </h3>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6 bg-white/80 p-4 rounded-2xl border border-slate-200/80">
-        ${elAdvice}
+        此處依原站五行分布選出文化主題及相關產品資訊，不表示你有相關健康問題或需要購買。日常保養請依實際需求及專業建議。
       </p>
 
       <div class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
-        <span>💊</span> 為你精選的日常營養保健搭配（精準 2 款）
+        <span>💊</span> 原站五行主題對應產品（非個人健康處方）
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         ${rxProducts.map(prod => `
           <div class="rounded-2xl bg-white p-5 border border-teal-200/90 shadow-md flex flex-col justify-between">
             <div>
               <div class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-bold mb-2">
-                ✦ ${prod.tag}
+                ✦ 相關產品資訊
               </div>
               <h4 class="font-bold text-lg text-slate-900 mb-1.5">${prod.name}</h4>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${prod.desc}</p>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">依原站五行文化主題整理的產品資訊；請依實際需求、成分及標示評估，不代表命盤所需的保健品。</p>
             </div>
             <a href="${prod.url}" target="_blank" rel="noopener noreferrer"
                class="btn-3d w-full py-2.5 px-4 rounded-xl text-white text-xs sm:text-sm font-bold text-center inline-flex items-center justify-center gap-1.5">
@@ -1778,16 +1809,16 @@ function renderTabCompatibility() {
           advice: `同頻伴侶最需要「主動打破僵局的儀式感」。約定好吵架不過夜，哪怕先遞一杯水或一個擁抱，只要有一方先軟化，另一方立刻就會順著台階下來。`
         },
         genOut: {
-          summary: `在這段感情裡，你天生帶著「照顧者與引導者」的磁場，總是不自覺想替${pName}多想一步、把最好的留給對方。`,
-          good: `相處融洽時，你的體貼與支持能讓${pName}感到無比安心與被寵愛，對方在你的鼓勵下會越來越有自信，感情充滿溫暖的滋養感。`,
+          summary: `在這段感情裡，你天生帶著「照顧者與引導者」的磁場，總是不自覺想替${esc(pName)}多想一步、把最好的留給對方。`,
+          good: `相處融洽時，你的體貼與支持能讓${esc(pName)}感到無比安心與被寵愛，對方在你的鼓勵下會越來越有自信，感情充滿溫暖的滋養感。`,
           bad: `當你感到疲憊或壓力大時，心裡容易冒出「為什麼都是我在付出、你怎麼沒察覺我的委屈」的失落感；若把情緒憋著不說，愛意很容易變成無形的壓力。`,
-          advice: `別把所有貼心都變成默默承擔！練習直接向${pName}撒嬌或說出你的需求（例如：「今天換你陪我放鬆一下」），讓對方也有機會疼惜你，感情才會長久平衡。`
+          advice: `別把所有貼心都變成默默承擔！練習直接向${esc(pName)}撒嬌或說出你的需求（例如：「今天換你陪我放鬆一下」），讓對方也有機會疼惜你，感情才會長久平衡。`
         },
         genIn: {
-          summary: `${pName}對你而言自帶「暖心港灣」的能量，與對方相處時，你更容易卸下外在的防備，展現真實柔軟的一面。`,
-          good: `關係甜蜜時，${pName}總能精準接住你的情緒、在關鍵時刻給你支持與肯定，讓你覺得無論外面風雨多大，回到對方身邊就能重新充滿電。`,
-          bad: `若把對方的包容當成理所當然，或在溝通時語氣太直接、忽略了對方的感受，久而久之會讓${pName}感到受傷而悄悄退縮。`,
-          advice: `越是親近的人越需要被肯定。每天睡前花一分鐘真誠感謝${pName}為你做的一件小事，你的讚美就是對方源源不絕愛你的最大動力。`
+          summary: `${esc(pName)}對你而言自帶「暖心港灣」的能量，與對方相處時，你更容易卸下外在的防備，展現真實柔軟的一面。`,
+          good: `關係甜蜜時，${esc(pName)}總能精準接住你的情緒、在關鍵時刻給你支持與肯定，讓你覺得無論外面風雨多大，回到對方身邊就能重新充滿電。`,
+          bad: `若把對方的包容當成理所當然，或在溝通時語氣太直接、忽略了對方的感受，久而久之會讓${esc(pName)}感到受傷而悄悄退縮。`,
+          advice: `越是親近的人越需要被肯定。每天睡前花一分鐘真誠感謝${esc(pName)}為你做的一件小事，你的讚美就是對方源源不絕愛你的最大動力。`
         },
         ctrl: {
           summary: `你們一個重感性與彈性、一個重原則與節奏，強烈的性格反差既是當初互相吸引的火花，也是日常相處的修煉場。`,
@@ -1804,16 +1835,16 @@ function renderTabCompatibility() {
           advice: `合夥初期務必白紙黑字劃分「各自負責的獨立戰區」，避免兩人盯著同一件事重複用力，並定期邀請第三位不同五行的顧問替你們檢視盲點。`
         },
         genOut: {
-          summary: `在商業合作中，你扮演的是「策略發動機與資源賦能者」，你的點子、人脈或規劃能直接帶動${pName}發揮最大戰力。`,
-          good: `合作順暢時，你的遠見加上${pName}的落地執行，能創造一加一大於二的爆發性業績，是典型的「軍師配大將」黃金拍檔。`,
+          summary: `在商業合作中，你扮演的是「策略發動機與資源賦能者」，你的點子、人脈或規劃能直接帶動${esc(pName)}發揮最大戰力。`,
+          good: `合作順暢時，你的遠見加上${esc(pName)}的落地執行，能創造一加一大於二的爆發性業績，是典型的「軍師配大將」黃金拍檔。`,
           bad: `若前期分潤機制與權責界線沒講清楚，時間久了你容易覺得「核心資源與心血都是我在出」，而對方卻覺得「第一線辛苦都是我在跑」，產生心結。`,
           advice: `親兄弟明算帳！合作前先將「資源投入比例、業績分潤與決策拍板權」寫清楚，制度越透明，你們的合夥情誼就越能長久賺大錢。`
         },
         genIn: {
-          summary: `${pName}是你事業版圖中的「強效助推器」，對方的背景、資源或專業能力，能幫你省去大量單打獨鬥的摸索成本。`,
-          good: `順境合作時，${pName}總能在關鍵時刻替你牽線貴人、補足資金或專業短板，讓你站在更高的起點上快速放大事業規模。`,
+          summary: `${esc(pName)}是你事業版圖中的「強效助推器」，對方的背景、資源或專業能力，能幫你省去大量單打獨鬥的摸索成本。`,
+          good: `順境合作時，${esc(pName)}總能在關鍵時刻替你牽線貴人、補足資金或專業短板，讓你站在更高的起點上快速放大事業規模。`,
           bad: `若過度依賴對方的資源而缺乏自己的核心不可替代性，或是在執行細節上回報不夠及時，容易讓對方覺得節奏跟不上而產生落差。`,
-          advice: `把${pName}提供的資源轉化為實實在在的成績單！定期主動向對方同步進度與成果數據，展現你的高執行力，對方會願意把更多好機會交給你。`
+          advice: `把${esc(pName)}提供的資源轉化為實實在在的成績單！定期主動向對方同步進度與成果數據，展現你的高執行力，對方會願意把更多好機會交給你。`
         },
         ctrl: {
           summary: `你們一個擅長開疆闢土與對外連結、一個擅長風控管理與細節把關，是商業上最具備「攻守兼備」潛力的互補組合。`,
@@ -1830,16 +1861,16 @@ function renderTabCompatibility() {
           advice: `在專案啟動前先約定「一人負責對外協調進度、一人負責對內品質把關」，把相似的能力拆成前後兩棒接力，團隊戰力會立刻翻倍。`
         },
         genOut: {
-          summary: `你在團隊中天然帶著「導師與賦能者」的角色，你的經驗指導與鼓勵能快速激發${pName}的潛能。`,
-          good: `互動良好時，${pName}會非常信任你的帶領、願意全力以赴執行任務，你也能從對方的成長中獲得極大的成就感與助力。`,
-          bad: `若你凡事習慣親力親為、擔心對方做不好而過度介入細節，容易讓${pName}產生依賴心態，你自己也會累到分身乏術。`,
-          advice: `練習「給明確目標與標準，但把執行方法交給對方發揮」。適度放手讓${pName}獨立完成任務並給予公開肯定，你將收穫一位能獨當一面的得力大將。`
+          summary: `你在團隊中天然帶著「導師與賦能者」的角色，你的經驗指導與鼓勵能快速激發${esc(pName)}的潛能。`,
+          good: `互動良好時，${esc(pName)}會非常信任你的帶領、願意全力以赴執行任務，你也能從對方的成長中獲得極大的成就感與助力。`,
+          bad: `若你凡事習慣親力親為、擔心對方做不好而過度介入細節，容易讓${esc(pName)}產生依賴心態，你自己也會累到分身乏術。`,
+          advice: `練習「給明確目標與標準，但把執行方法交給對方發揮」。適度放手讓${esc(pName)}獨立完成任務並給予公開肯定，你將收穫一位能獨當一面的得力大將。`
         },
         genIn: {
-          summary: `${pName}在工作上能為你提供極強的後援與方向指引，是你在職場中難得的貴人級主管或神隊友。`,
-          good: `配合默契時，${pName}能幫你擋掉許多無謂的阻力、提供清晰的策略支援，讓你的專業長才得以在舞台上盡情發揮。`,
+          summary: `${esc(pName)}在工作上能為你提供極強的後援與方向指引，是你在職場中難得的貴人級主管或神隊友。`,
+          good: `配合默契時，${esc(pName)}能幫你擋掉許多無謂的阻力、提供清晰的策略支援，讓你的專業長才得以在舞台上盡情發揮。`,
           bad: `若因為害怕辜負期待而報喜不報憂，遇到卡關時不敢第一時間開口求助，容易讓小問題拖成影響整體進度的風險。`,
-          advice: `善用${pName}的經驗與資源！遇到困難時帶著「一到兩個解決方案」主動向對方請益，對方不僅不會責怪你，反而會更賞識你的擔當。`
+          advice: `善用${esc(pName)}的經驗與資源！遇到困難時帶著「一到兩個解決方案」主動向對方請益，對方不僅不會責怪你，反而會更賞識你的擔當。`
         },
         ctrl: {
           summary: `你們的工作風格呈現鮮明對比——一個重速度與結果、一個重邏輯與細節，是團隊裡最能互相校準的組合。`,
@@ -1856,16 +1887,16 @@ function renderTabCompatibility() {
           advice: `記住你們其實是同一陣線的家人！當感覺火氣上來時，先離開現場喝杯水、換句柔和的語氣說「我其實是擔心你」，僵局瞬間就能融化。`
         },
         genOut: {
-          summary: `在家庭關係中，你習慣扮演「操心與付出較多」的角色，總是把${pName}的冷暖與未來掛在心上。`,
-          good: `關係融洽時，你的細心照顧與無條件支持是${pName}最堅強的後盾，讓對方在外面打拼時沒有後顧之憂。`,
-          bad: `當你的關心變成「過度叮嚀或替對方做決定」時，${pName}容易覺得有壓力、想逃避溝通，而你也會覺得「我這麼為你好，為什麼你不領情」。`,
+          summary: `在家庭關係中，你習慣扮演「操心與付出較多」的角色，總是把${esc(pName)}的冷暖與未來掛在心上。`,
+          good: `關係融洽時，你的細心照顧與無條件支持是${esc(pName)}最堅強的後盾，讓對方在外面打拼時沒有後顧之憂。`,
+          bad: `當你的關心變成「過度叮嚀或替對方做決定」時，${esc(pName)}容易覺得有壓力、想逃避溝通，而你也會覺得「我這麼為你好，為什麼你不領情」。`,
           advice: `把「你應該怎麼做」換成「需要我幫忙時隨時告訴我」。給家人多一點自己嘗試與成長的空間，你會發現對方反而更願意主動跟你分享心事。`
         },
         genIn: {
-          summary: `${pName}對你而言帶著天然的「守護與包容」磁場，在家庭中總能給你帶來安穩的支持力量。`,
-          good: `相處順心時，你能感受到${pName}滿滿的疼愛與體諒，彼此之間的溫暖互動能療癒你在外面累積的所有疲憊。`,
-          bad: `有時因為在家人面前最放鬆，容易把在外面的工作壓力或壞脾氣帶回家，無意間對${pName}表現出不耐煩。`,
-          advice: `進家門前先深呼吸三秒，把外面的煩惱留在門外。多給${pName}一個微笑或一句暖心的問候，家裡的福氣與財氣都會跟著越來越旺。`
+          summary: `${esc(pName)}對你而言帶著天然的「守護與包容」磁場，在家庭中總能給你帶來安穩的支持力量。`,
+          good: `相處順心時，你能感受到${esc(pName)}滿滿的疼愛與體諒，彼此之間的溫暖互動能療癒你在外面累積的所有疲憊。`,
+          bad: `有時因為在家人面前最放鬆，容易把在外面的工作壓力或壞脾氣帶回家，無意間對${esc(pName)}表現出不耐煩。`,
+          advice: `進家門前先深呼吸三秒，把外面的煩惱留在門外。多給${esc(pName)}一個微笑或一句暖心的問候，家裡的福氣與財氣都會跟著越來越旺。`
         },
         ctrl: {
           summary: `你們在家庭中的性格與處事習慣截然不同，就像嚴父與慈母、或理性派與感性派的組合，各自守護著家庭的不同面向。`,
@@ -1894,8 +1925,8 @@ function renderTabCompatibility() {
           <div class="font-extrabold text-indigo-900 flex items-center gap-1.5">
             <span>🧩</span> 先天缺數能量互補偵測（天生神隊友密碼）
           </div>
-          ${partnerHelpsMe.length > 0 ? `<p>✦ <strong>${pName} 剛好補齊了你的先天缺數【${partnerHelpsMe.join('、')} 號】：</strong>你平時較容易忽略或卡關的環節，對${pName}而言卻是與生俱來的天賦強項，多借重對方的視角能讓你少走很多彎路！</p>` : ''}
-          ${iHelpPartner.length > 0 ? `<p>✦ <strong>你剛好補齊了 ${pName} 的先天缺數【${iHelpPartner.join('、')} 號】：</strong>你的出現能為對方帶來他最缺乏的能量支持，你在這段關係中扮演著極為關鍵的貴人角色。</p>` : ''}
+          ${partnerHelpsMe.length > 0 ? `<p>✦ <strong>${esc(pName)} 剛好補齊了你的先天缺數【${partnerHelpsMe.join('、')} 號】：</strong>你平時較容易忽略或卡關的環節，對${esc(pName)}而言卻是與生俱來的天賦強項，多借重對方的視角能讓你少走很多彎路！</p>` : ''}
+          ${iHelpPartner.length > 0 ? `<p>✦ <strong>你剛好補齊了 ${esc(pName)} 的先天缺數【${iHelpPartner.join('、')} 號】：</strong>你的出現能為對方帶來他最缺乏的能量支持，你在這段關係中扮演著極為關鍵的貴人角色。</p>` : ''}
         </div>
       `;
     }
@@ -1906,7 +1937,7 @@ function renderTabCompatibility() {
         <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-teal-900 to-indigo-950 text-white shadow-lg">
           <div class="text-xs text-amber-300 font-bold mb-1">${relLabel}</div>
           <h3 class="font-serif-tc text-xl sm:text-2xl font-bold mb-2">
-            ${uName}（${b.main}號 · ${el1}） × ${pName}（${pChart.main}號 · ${el2}）
+            ${esc(uName)}（${b.main}號 · ${el1}） × ${esc(pName)}（${pChart.main}號 · ${el2}）
           </h3>
           <div class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200 mb-3">
             磁場屬性：${elBadge}
@@ -1965,10 +1996,10 @@ function renderTabCompatibility() {
         輸入對方的姓名與陽曆生日，並切換不同關係類型，大師將針對<strong>「感情伴侶、事業合夥、團隊協作、家人親子」</strong>給出完全專屬的順境優勢、摩擦地雷與破局心法：
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90">
+      <label class="block text-sm font-bold mb-1">第一位：目前命盤（可切換）</label><select class="mb-3 p-2 rounded-xl border" onchange="if(this.value!==''){loadProfile(Number(this.value));switchTab(4)}"><option value="">目前命盤</option>${groupedOptions()}</select><label class="block text-sm font-bold mb-1">第二位：選擇親友</label><select class="mb-3 p-2 rounded-xl border" onchange="if(this.value!==''){const p=profiles()[Number(this.value)];$('partnerNameInput').value=p.name;$('partnerDateInput').value=p.date;}"><option value="">從已保存的親友選擇（一般排盤）</option>${groupedOptions()}</select><div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1.5">對方姓名或暱稱</label>
-          <input id="partnerNameInput" type="text" value="${state.partnerName}" placeholder="例如：王先生 / 合作夥伴" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+          <input id="partnerNameInput" type="text" value="${esc(state.partnerName)}" placeholder="例如：王先生 / 合作夥伴" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1.5">對方陽曆出生日期</label>
@@ -1991,7 +2022,7 @@ function renderTabCompatibility() {
         </button>
       </div>
 
-      ${resultHtml}
+      <div class="mt-4 flex flex-wrap gap-2 items-center"><select id="partnerCategory" class="border rounded-xl p-2">${categoryOptions()}</select><button class="border border-teal-300 text-teal-900 rounded-xl px-4 py-2" onclick="savePartner()">＋ 保存對方為親友</button><button class="text-teal-800 px-3" onclick="switchTab(5)">管理親友</button></div>${resultHtml}
     </div>
   `;
 }
@@ -2096,9 +2127,39 @@ function renderDiagramSvg(x) {
   `;
 }
 
+
+const profileKey='ai168.mata.profiles.v1';
+function profiles(){try{return JSON.parse(localStorage.getItem(profileKey)||'[]')}catch(e){return []}}
+function persistProfiles(a){try{localStorage.setItem(profileKey,JSON.stringify(a));refreshPicker();return true}catch(e){alert('此瀏覽器無法保存資料');return false}}
+function saveProfile(){const date=$('birthDate').value;if(!parseDateStr(date)){alert('請先輸入生日');return}const mode=$('specialMode').value,parent=$('parentDate').value;if(Number(mode)>=2&&!parent){alert('請先輸入父母生日');return}if(!confirm('將姓名或暱稱、生日及特殊排盤資料保存在此瀏覽器？若為親友，請確認已取得同意。'))return;const name=$('userName').value.trim()||'我的命盤';let a=profiles();const old=a.find(x=>x.name===name&&x.date===date);const item={...old,id:old?.id||Date.now().toString(),name,date,mode,parent,category:old?.category|| (a.some(p=>p.category==='本人')?'朋友':'本人')};a=a.filter(x=>!(x.name===name&&x.date===date));a.push(item);if(persistProfiles(a))switchTab(5)}
+function loadProfile(i){const p=profiles()[i];if(!p)return;$('userName').value=p.name;$('birthDate').value=p.date;$('specialMode').value=p.mode||'0';$('parentDate').value=p.parent||'';toggleParentField();state.partnerChart=null;state.activeTab=0;runCalculation();window.scrollTo(0,0)}
+function deleteProfile(i){if(!confirm('刪除此筆本機資料？'))return;const a=profiles();a.splice(i,1);if(persistProfiles(a))renderMain()}
+const categories=['本人','家人','朋友','同事','事業合作夥伴','其他'];
+function categoryOf(p){return p.custom?.trim()||p.category||'未分類'}
+function allCategories(){return [...new Set([...categories,...profiles().map(categoryOf),'未分類'])]}
+function categoryOptions(v='朋友'){return categories.map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')}
+function groupedOptions(){const a=profiles();return allCategories().map(c=>{const rows=a.map((p,i)=>({p,i})).filter(x=>categoryOf(x.p)===c);return rows.length?`<optgroup label="${esc(c)}">${rows.map(({p,i})=>`<option value="${i}">${esc(p.name)} · ${esc(p.date)}</option>`).join('')}</optgroup>`:''}).join('')}
+function editFriend(i=-1){const p=profiles()[i]||{};$('friendIndex').value=i;$('friendName').value=p.name||'';$('friendDate').value=p.date||'';$('friendCategory').value=categories.includes(p.category)?p.category:'朋友';$('friendCustom').value=p.custom||'';$('friendMode').value=p.mode||'0';$('friendParent').value=p.parent||'';$('friendConsent').checked=false;$('friendName').focus()}
+function saveFriend(){const i=Number($('friendIndex').value),name=$('friendName').value.trim(),date=$('friendDate').value,category=$('friendCategory').value,custom=$('friendCustom').value.trim();if(!name||!parseDateStr(date)){alert('請填寫姓名與有效生日');return}if(!$('friendConsent').checked){alert('請確認資料保存同意');return}if(Number($('friendMode').value)>=2&&!parseDateStr($('friendParent').value)){alert('請填寫父母生日');return}const a=profiles(),old=a[i]||{};const item={...old,id:old.id||Date.now().toString(),name,date,category,custom,mode:$('friendMode').value,parent:$('friendParent').value};if(i>=0)a[i]=item;else a.push(item);if(persistProfiles(a))renderMain()}
+function savePartner(){const name=$('partnerNameInput').value.trim(),date=$('partnerDateInput').value;if(!name||!parseDateStr(date)){alert('請填寫對方姓名及生日');return}if(!confirm('確認已取得對方同意保存資料？'))return;const a=profiles();if(!a.some(p=>p.name===name&&p.date===date))a.push({id:Date.now().toString(),name,date,category:$('partnerCategory').value,mode:'0',parent:''});if(persistProfiles(a)){state.partnerName=name;state.partnerDateStr=date;renderMain()}}
+function renderProfiles(){return `<div class="card-25d rounded-3xl p-6 sm:p-8"><h2 class="font-serif-tc text-2xl font-bold">我的人生檔案</h2><p class="text-sm text-slate-600 my-3">資料僅保存於目前瀏覽器，親友資料請取得同意。</p><button class="btn-3d text-white rounded-xl px-4 py-3" onclick="saveProfile()">＋ 保存目前命盤</button><div class="mt-4 flex flex-wrap gap-3 items-center"><label><input type="checkbox" ${autoEnabled()?'checked':''} onchange="setAuto(this.checked)"> 開啟網站自動載入本人</label><button onclick="backupProfiles()" class="border rounded-xl px-3 py-2">備份資料</button><label class="border rounded-xl px-3 py-2 cursor-pointer">還原資料<input type="file" accept=".json" hidden onchange="restoreProfiles(this)"></label></div><section class="mt-6 p-5 rounded-2xl border border-teal-200 bg-white/80"><h3 class="font-serif-tc text-lg font-bold text-teal-900">新增／編輯親友</h3><input id="friendIndex" type="hidden" value="-1"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4"><label class="text-sm">姓名或暱稱<input id="friendName" class="block w-full border rounded-xl p-3 mt-1"></label><label class="text-sm">陽曆生日<input id="friendDate" type="date" class="block w-full border rounded-xl p-3 mt-1"></label><label class="text-sm">分類<select id="friendCategory" class="block w-full border rounded-xl p-3 mt-1">${categoryOptions()}</select></label><label class="text-sm">自訂分類名稱（選填）<input id="friendCustom" class="block w-full border rounded-xl p-3 mt-1"></label></div><div class="grid sm:grid-cols-2 gap-4 mt-4"><label>特殊出生<select id="friendMode" class="block w-full border rounded-xl p-3"><option value="0">一般</option><option value="1">晚子時</option><option value="2">雙胞胎先出生</option><option value="3">雙胞胎後出生</option></select></label><label>父母生日（雙胞胎適用）<input id="friendParent" type="date" class="block w-full border rounded-xl p-3"></label></div><label class="block text-sm mt-4"><input id="friendConsent" type="checkbox"> 已取得本人同意保存資料</label><button class="btn-3d text-white rounded-xl px-5 py-3 mt-4" onclick="saveFriend()">儲存親友</button> <button class="text-teal-800 px-3" onclick="editFriend()">清空／新增</button></section><div class="mt-6">${allCategories().map(c=>{const rows=profiles().map((p,i)=>({p,i})).filter(x=>categoryOf(x.p)===c);return rows.length?`<h3 class="font-bold text-teal-900 mt-5 mb-2">${esc(c)} · ${rows.length} 人</h3>${rows.map(({p,i})=>`<div class="p-4 rounded-2xl border bg-white flex flex-wrap items-center justify-between gap-2 mb-2"><div><strong>${esc(p.name)}</strong><p class="text-xs text-slate-500">${esc(p.date)} ${esc(p.custom||'')}</p></div><div><button class="text-teal-800 font-bold px-2" onclick="loadProfile(${i})">開啟</button><button class="text-teal-800 px-2" onclick="editFriend(${i})">編輯</button><button class="text-rose-700 px-2" onclick="deleteProfile(${i})">刪除</button></div></div>`).join('')}`:''}).join('')||'<p>尚未保存任何命盤。</p>'}</div></div>`}
+function missingSummary(b){const groups=[[[1,5],'自主決策與方向'],[[2,7],'人際表達與外部支持'],[[3,8,9],'執行、承擔與成果'],[[4,6],'規劃與資源管理']];return '你的命盤缺少 '+b.missing.join('、')+' 號。依傳統解讀，較值得留意的主題是'+groups.filter(([ns])=>ns.some(n=>b.missing.includes(n))).map(x=>x[1]).join('、')+'。這些是可透過習慣與經驗培養的能力，並非注定的缺陷。'}
+function dashboard(b){const d=DB.day[state.dayChart.main], y=DB.year[state.yearChart.main], m=DB.month[state.monthChart.main];return `<section class="card-25d rounded-3xl p-6 sm:p-8"><div class="text-xs font-bold tracking-widest text-teal-800">AI168 · 專屬人生導航</div><h2 class="font-serif-tc text-2xl font-bold mt-2">大師給你的人生總評</h2><p class="mt-3 text-sm leading-relaxed">${DB.code[b.codes['主性格']]} ${DB.dream[b.dream][1]}</p><p class="mt-3 text-sm leading-relaxed">${missingSummary(b)}</p><div class="mt-5 rounded-2xl p-5 text-white" style="background:linear-gradient(135deg,#134e4a,#0f766e)"><div class="text-xs opacity-80">${state.queryStr} · 每日運勢卡</div><h3 class="font-serif-tc text-xl font-bold mt-2">${state.dayChart.main} 號 · ${d[0]}</h3><p class="text-sm mt-3 leading-relaxed">${d[1]}</p><p class="text-sm mt-2">${d[3]}</p><div class="text-xs mt-4 opacity-90">流年 ${state.yearChart.main} · ${y[0]}　｜　流月 ${state.monthChart.main} · ${m[0]}</div><button class="mt-4 bg-white text-teal-900 rounded-xl px-4 py-2 text-sm font-bold" onclick="state.periodSubTab='day';switchTab(2)">完整運勢</button> <button class="mt-4 border border-white/60 rounded-xl px-4 py-2 text-sm" onclick="shareDaily()">分享今日卡</button></div><button class="mt-4 text-teal-800 font-bold text-sm" onclick="saveProfile()">＋ 保存這份命盤</button><p class="text-xs text-slate-500 mt-3">傳統命理文化與自我探索參考，非科學預測。</p></section>`}
+async function shareDaily(){const d=DB.day[state.dayChart.main];const t=`AI168｜${state.queryStr} 每日運勢\n${d[0]}\n${d[1]}\n${d[3]}`;try{if(navigator.share)await navigator.share({text:t});else if(navigator.clipboard){await navigator.clipboard.writeText(t);alert('已複製今日卡文字')}else prompt('複製今日卡文字',t)}catch(e){}}
+function updateBottomNav(){const n=$('bottomNav');if(!n)return;const items=[['⌂','首頁',0],['◇','人生格局',1],['☀','運勢',2],['♡','合盤',4],['◎','我的',5]];n.innerHTML=items.map(([icon,label,i])=>`<button onclick="switchTab(${i});window.scrollTo(0,0)" class="flex-1 py-2 text-xs ${state.activeTab===i?'text-teal-800 font-bold':'text-slate-500'}"><span class="block text-xl leading-6">${icon}</span>${label}</button>`).join('')}
+
+
+function autoEnabled(){try{return localStorage.getItem('ai168.auto')!=='off'}catch(e){return false}}
+function setAuto(v){try{localStorage.setItem('ai168.auto',v?'on':'off')}catch(e){alert('無法儲存設定')}}
+function refreshPicker(){const el=$('profileSelect');if(!el)return;const q=($('profileSearch').value||'').trim().toLowerCase(),a=profiles(),old=el.value;el.innerHTML='<option value="">選擇已儲存人物</option><option value="new">＋ 新增人物</option>'+allCategories().map(c=>{const rows=a.map((p,i)=>({p,i})).filter(({p})=>categoryOf(p)===c&&p.name.toLowerCase().includes(q));return rows.length?`<optgroup label="${esc(c)}">${rows.map(({p,i})=>`<option value="${i}">${esc(p.name)} · ${esc(p.date)}</option>`).join('')}</optgroup>`:''}).join('');if([...el.options].some(o=>o.value===old))el.value=old;}
+function chooseProfile(v){if(v==='new'){resetAll();$('userName').focus();return}if(v!=='')loadProfile(Number(v))}
+function backupProfiles(){const url=URL.createObjectURL(new Blob([JSON.stringify(profiles(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='AI168-profiles.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function restoreProfiles(input){try{const a=JSON.parse(await input.files[0].text());if(!Array.isArray(a)||!a.every(p=>p&&typeof p.name==='string'&&typeof p.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&parseDateStr(p.date)&&['0','1','2','3'].includes(String(p.mode||0))&&(!p.custom||typeof p.custom==='string')&&(!p.category||typeof p.category==='string')&&(Number(p.mode)<2||parseDateStr(p.parent))))throw Error();if(confirm('還原將取代現有資料，確認已取得所有人物同意？')&&persistProfiles(a))renderMain()}catch(e){alert('備份格式不正確')}input.value=''}
+
 // 頁面載入初始化導覽列與預設歡迎畫面
-renderNav();
-renderMain();
+refreshPicker();renderNav();renderMain();
+$('userName').addEventListener('input',()=>{$('profileSearch').value=$('userName').value;refreshPicker()});
+if(autoEnabled()){const i=profiles().findIndex(p=>p.category==='本人');if(i>=0){$('profileSelect').value=String(i);loadProfile(i)}}
 </script>
 </body>
 </html>
