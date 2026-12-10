@@ -1,16 +1,1487 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>MATA五行知命系統</title>
-    <!-- 使用 Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <!-- 指向您的 React 進入點 -->
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI168知命" />
+  <meta name="application-name" content="AI168知命" />
+  <meta name="theme-color" content="#165b53" />
+  <title>AI168｜MATA五行知命系統</title>
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --theme-primary: #165b53;
+      --theme-secondary: #0f3f3a;
+      --theme-accent: #d97706;
+      --theme-glow: rgba(22, 91, 83, 0.18);
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 12% 8%, #f2efe6 0%, #eae5d9 45%, #e2dcd0 100%);
+      color: #1f3332;
+      overflow-x: hidden;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+    /* 2.5D 立體懸浮玻璃卡片 */
+    .card-25d {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 40px -12px rgba(20, 45, 42, 0.12),
+        0 4px 12px -2px rgba(20, 45, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-25d:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 24px 48px -12px rgba(20, 45, 42, 0.16),
+        0 8px 16px -4px rgba(20, 45, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+    /* 隱藏碼三萬倍能量王牌卡 */
+    .hidden-trump-card {
+      background: linear-gradient(135deg, #2d1b4e 0%, #432470 48%, #1e1b4b 100%);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow:
+        0 20px 45px -10px rgba(45, 27, 78, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    /* 3D 膠囊按鈕 */
+    .btn-3d {
+      background: linear-gradient(180deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);
+      box-shadow:
+        0 8px 18px -4px var(--theme-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: all 0.2s ease;
+    }
+    .btn-3d:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn-3d:active {
+      transform: translateY(1px);
+    }
+    /* SVG 排盤圓點立體光影 */
+    .node-shadow {
+      filter: drop-shadow(0px 6px 8px rgba(15, 45, 42, 0.18));
+    }
+    .node-main-glow {
+      filter: drop-shadow(0px 8px 14px rgba(217, 119, 6, 0.42));
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white; }
+      .card-25d { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- 頂部品牌識別列 -->
+  <div class="max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-md border border-amber-200/80 flex items-center justify-center shrink-0">
+        <!-- 專屬 AI 168 金色向量標誌 -->
+        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="AI 168 Logo">
+          <defs>
+            <linearGradient id="ai168Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#facc15" />
+              <stop offset="50%" stop-color="#eab308" />
+              <stop offset="100%" stop-color="#ca8a04" />
+            </linearGradient>
+          </defs>
+          <!-- A 字外框（右側留出金弧穿過缺口） -->
+          <path d="M 46 115 L 88 33 Q 100 14 112 33 L 141 90" fill="none" stroke="url(#ai168Gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 151 110 L 155 118" fill="none" stroke="url(#ai168Gold)" stroke-width="14" stroke-linecap="round" />
+          <!-- i 圓點與直柱 -->
+          <circle cx="100" cy="64" r="10.5" fill="url(#ai168Gold)" />
+          <path d="M 92 84 Q 100 79 108 84 L 108 110 L 92 115 Z" fill="url(#ai168Gold)" />
+          <!-- 流線金色弧線 -->
+          <path d="M 18 124 Q 98 134 180 62 Q 124 148 18 124 Z" fill="url(#ai168Gold)" />
+          <!-- 168 數字 -->
+          <text x="100" y="176" text-anchor="middle" fill="url(#ai168Gold)" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="3">168</text>
+        </svg>
+      </div>
+      <span class="font-bold tracking-wide text-slate-800">｜ MATA五行知命系統</span>
+      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">大師版 V2.5</span>
+    </div>
+    <div id="consultantBadge" class="text-xs font-medium text-teal-800 bg-teal-50/90 border border-teal-200/80 px-3 py-1 rounded-full shadow-sm">
+      專屬命理智庫 · 遠端精準解析
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4">
+    <!-- 2.5D 主視覺橫幅 -->
+    <header class="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white shadow-2xl my-3" style="background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);">
+      <div class="pointer-events-none absolute -right-12 -top-12 w-64 h-64 rounded-full border border-white/15 bg-white/5"></div>
+      <div class="pointer-events-none absolute right-10 -bottom-20 w-80 h-80 rounded-full border border-amber-300/20 bg-amber-400/5"></div>
+      
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-medium tracking-wider mb-3 border border-white/20">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            AI168 專屬智庫 · 知命 · 知時 · 知行 · V2.5 正式版
+          </div>
+          <h1 class="font-serif-tc text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+            看懂天賦密碼，掌握流年順勢而為
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-teal-50/90 max-w-2xl leading-relaxed">
+            從先天性格底牌、隱藏三萬倍能量，到流年、流月、流日運勢轉折與五行身心調理，為你精準導航每一步。
+          </p>
+        </div>
+        <div class="no-print shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
+          <button type="button" onclick="loadYoungDemo()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>✨</span> 隨機年輕範例命盤體驗
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 輸入控制台卡片 -->
+    <section class="card-25d rounded-3xl p-5 sm:p-7 my-5 no-print">
+      <form id="calcForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">你的姓名（選填，用於報告抬頭）</label>
+            <input id="userName" type="text" placeholder="例如：林小姐 / 陳先生" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">陽曆出生日期 <span class="text-rose-500">*</span></label>
+            <input id="birthDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">運勢查詢基準日 <span class="text-rose-500">*</span></label>
+            <input id="queryDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">出生時辰與雙胞胎校正</label>
+            <select id="specialMode" onchange="toggleParentField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm">
+              <option value="0">一般出生（非晚子時 / 非雙胞胎）</option>
+              <option value="1">晚子時出生（23:00–23:59，自動加一日）</option>
+              <option value="2">雙胞胎先出生（老大，合爸爸生日）</option>
+              <option value="3">雙胞胎後出生（老二/老么，合媽媽生日）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 雙胞胎父母生日專屬動態欄位 -->
+        <div id="parentDateWrap" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 p-4 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label id="parentDateLabel" for="parentDate" class="text-sm font-bold text-amber-900 flex items-center gap-1.5">
+              <span>👨‍👧</span> 請填寫【爸爸】陽曆生日：
+            </label>
+            <input id="parentDate" type="date" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            <span id="parentDateHint" class="text-xs text-amber-800">雙胞胎先出生者，依五行排盤規則需合併計算【爸爸】的月與日數。</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-xs text-slate-500">
+            ※ 系統自動依每年 10 月 1 日切換次年流年能量場，日期運算全程於本機即時完成。
+          </p>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="resetAll()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 text-sm font-medium transition cursor-pointer">
+              清除重填
+            </button>
+            <button type="submit" class="btn-3d px-6 py-2.5 rounded-xl text-white text-sm font-bold tracking-wide cursor-pointer flex items-center gap-2">
+              <span>🔮</span> 立即開啟大師命盤解析
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 命盤摘要橫條 -->
+    <div id="summaryBanner" class="hidden card-25d rounded-2xl px-5 py-3.5 my-4 flex flex-wrap items-center justify-between gap-3 border-l-4" style="border-left-color: var(--theme-primary);"></div>
+
+    <!-- 五大諮詢動線導覽列 -->
+    <nav id="mainNav" class="no-print flex flex-wrap gap-2 my-4"></nav>
+
+    <!-- 報告主內容容器 -->
+    <main id="reportOutput" class="space-y-6"></main>
+
+    <!-- 底部品牌聲明 -->
+    <footer class="mt-12 pt-6 border-t border-slate-300/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">AI168 ｜ MATA五行知命系統</strong> · 結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。
+      </div>
+      <div class="no-print flex items-center gap-2">
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium shadow-sm cursor-pointer">
+          🖨️ 列印完整報告 / 存成 PDF
+        </button>
+      </div>
+    </footer>
+  </div>
+
+<script>
+// ==================== 0. 動態生成 AI 168 桌面 App 圖示與瀏覽器 Favicon ====================
+(function initBrandIcons() {
+  const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#facc15"/>
+        <stop offset="50%" stop-color="#eab308"/>
+        <stop offset="100%" stop-color="#ca8a04"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="200" rx="42" fill="#ffffff"/>
+    <path d="M 46 115 L 88 33 Q 100 14 112 33 L 141 90" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 151 110 L 155 118" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="100" cy="64" r="10.5" fill="url(#g)"/>
+    <path d="M 92 84 Q 100 79 108 84 L 108 110 L 92 115 Z" fill="url(#g)"/>
+    <path d="M 18 124 Q 98 134 180 62 Q 124 148 18 124 Z" fill="url(#g)"/>
+    <text x="100" y="176" text-anchor="middle" fill="url(#g)" font-family="Arial Black, sans-serif" font-weight="900" font-size="44" letter-spacing="3">168</text>
+  </svg>`;
+  const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+  const fav = document.getElementById('faviconLink');
+  if (fav) fav.href = svgDataUrl;
+
+  // 透過 Canvas 轉成高解析 512x512 PNG 供 iPhone / Android「加入主畫面」桌面圖示使用
+  const img = new Image();
+  img.onload = function() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, 512, 512);
+    const pngUrl = canvas.toDataURL('image/png');
+    const appleIcon = document.getElementById('appleIconLink');
+    if (appleIcon) appleIcon.href = pngUrl;
+
+    const manifest = {
+      name: "AI168｜MATA五行知命系統",
+      short_name: "AI168知命",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#f2efe6",
+      theme_color: "#165b53",
+      icons: [{ src: pngUrl, sizes: "512x512", type: "image/png" }]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    const manifestLink = document.getElementById('manifestLink');
+    if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+  };
+  img.src = svgDataUrl;
+})();
+
+// ==================== 1. 核心大師資料庫（全數潤飾為溫暖、專業、直接斷語口吻） ====================
+const DB = {
+  dream: {
+    1: ["自主開創與格局引領", "你內心深處渴望擁有主導權，喜歡親手開創新局並為成果負責。當你找到值得投入的舞台，你的開創力能帶動身邊的人一起突破現狀。"],
+    2: ["深度連結與被理解的溫度", "你渴望真誠的雙向交流，當你的用心與想法被真正聽懂並獲得回應時，會湧現源源不絕的動力。適度為自己保留喘息空間，關係會更長久。"],
+    3: ["精緻品質與價值被看見", "你對生活與作品有著細膩的品味要求，希望每一份用心都能獲得應有的尊重與肯定。選擇真正令你驕傲的事業，你的光芒自然會被看見。"],
+    4: ["秩序建立與長遠藍圖", "把混亂的人事物梳理成清晰的步驟與制度，會帶給你極大的安全感與成就感。當你先確認彼此共識再出發，你的規劃力將成為團隊最穩固的基石。"],
+    5: ["方向引領與團隊凝聚", "相比單打獨鬥，你更享受帶領一群志同道合的夥伴朝共同願景前進。懂得適時授權並留給夥伴發揮空間，能讓你的事業版圖成倍擴張。"],
+    6: ["資源整合與豐盛選擇權", "你珍惜靠自己雙手累積財富與資源後所擁有的自由選擇權。這份對豐盛的追求，能讓你有能力照顧最在乎的家人，同時實現自我成就。"],
+    7: ["人心凝聚與深度信任", "你十分重視人與人之間的信任感與磁場契合。當你以開放包容的心態接納不同夥伴的特質，你的人脈網絡將為你帶來意想不到的貴人機緣。"],
+    8: ["責任擔當與對等回報", "你對承諾極具責任感，也期待自己的付出能獲得公平且相稱的回報。在接下重任前先明確對齊權責與資源，能讓你發揮出最強大的實力。"],
+    9: ["大局整合與影響力實現", "你的潛意識渴望成就一番能造福眾人、具備長遠影響力的事業。當你先示範出第一步的標準，自然能吸引各路人才向你靠攏、共同成就大業。"]
+  },
+  year: {
+    1: ["開創播種年", "這是適合啟動新計畫、確立個人定位的一年。選一個你最想突破的方向，從小規模試行累積真實成果。", "主動提出構想、跨出舒適圈，尋找第一位願意與你並肩測試的夥伴。", "避免同時開啟太多戰線而分散專注力，集中火力在最核心的目標上。", "年底回顧時，你會為自己今年勇敢跨出的第一步感到驕傲。"],
+    2: ["合作整合年", "今年的主軸在於深化人際關係與尋找互補夥伴，把共同的目標與分工談清楚，將能事半功倍。", "先完成一項分工明確的小型合作，透過並肩作戰建立彼此的默契。", "避免因為顧全和氣而模糊了費用、責任與界線，清楚的約定才能走得長遠。", "今年適合篩選出能坦誠溝通、長期同行的優質夥伴。"],
+    3: ["行動磨練年", "把腦中的好點子帶到市場現場，透過實際執行與調整，將創意轉化為實實在在的成績。", "鎖定一項核心表達或業務交付能力，每個月完成一次實戰演練與優化。", "遇到短期波動時保持冷靜，把每一次修正都當成升級方法的養分。", "你今年累積的實戰經驗，將成為未來最難被取代的專業資產。"],
+    4: ["策劃布局年", "盤點手邊資源、優化作業流程，讓已經起步的事業與生活軌道變得更加穩固且可複製。", "把你的成功經驗整理成一套清晰步驟，讓夥伴也能輕鬆照著執行。", "避免陷入無止境的完美準備而延後行動，邊做邊修會更有收穫。", "每季為自己設定一個可驗收的里程碑，穩紮穩打累積實力。"],
+    5: ["轉折突破年", "這是充滿變化與新契機的一年，重新檢視前進方向，為工作與生活注入全新的自由度。", "挑選一條具潛力的新路線進行短期試行，並定期檢視階段成果。", "求變的同時記得保留穩固的後盾，讓每一次轉身都從容而有底氣。", "今年留下的關鍵選擇，將為你打開未來三年的全新格局。"],
+    6: ["成果豐收年", "回顧過去的耕耘，今年進入資源匯聚與責任重新分配的階段，適合把心力集中在高價值事務上。", "盤點時間、財務與已完成的作品，放大那些能持續產生效益的項目。", "量力而為地照顧身邊的人，不超出自身負荷過度承擔，才能維持長久平衡。", "把一次性的亮眼成績，沉澱為可以長期運轉的資源池。"],
+    7: ["貴人網絡年", "多走出去交流，主動聯繫舊雨新知，跨領域的對話將為你帶來意想不到的關鍵機會。", "參與跨圈層交流或公開分享，邀請理念相近的朋友先從一件小事展開互動。", "聽聞各方資訊時保持客觀求證，把時間留給真正重承諾、講信用的夥伴。", "今年經營的幾段深度連結，將成為未來事業最有力的支持系統。"],
+    8: ["責任掌權年", "把寶貴的時間留給真正需要你決策的核心要務，重新梳理權責分配與支援團隊。", "明確界定任務分工，著手培養一到兩位能夠獨當一面的得力助手。", "學會適度授權與信任夥伴，不必事事親自收尾，你的格局才能進一步放大。", "今年你將學會如何運用組織力量，讓事業在沒有你緊盯時依然順暢運轉。"],
+    9: ["收成圓滿年", "這是一個階段總結與昇華的年份，完成既定承諾、整理過往成果，為下一輪高峰騰出空間。", "把累積的經驗整理成代表作，並向一路協助過你的貴人與夥伴分享喜悅。", "在迎接新機會的同時，也把未竟的承諾圓滿收尾，讓自己輕裝上陣。", "圓滿結束一個舊循環後，你將以更成熟的姿態迎向全新篇章。"]
+  },
+  month: {
+    1: ["啟動契機", "選定一項本月最想推進的小計畫，立刻跨出第一步。", "邀請一位信任的朋友或夥伴交流意見，快速校準方向。", "月底檢視進展，決定下個月加碼投入的重點。"],
+    2: ["協調對齊", "把雙方的期待與目標列出來，讓合作建立在透明共識上。", "安排一次坦誠的分工對話，各自認領最擅長的環節。", "確認彼此都能安心執行的時間節奏，穩步推進。"],
+    3: ["現場實作", "挑選一件最關鍵的任務全力推進，用行動創造回饋。", "先交出第一版成果讓市場或夥伴體驗，快速收集真實反應。", "針對最常被詢問的細節進行優化，讓溝通更有說服力。"],
+    4: ["梳理流程", "盤點本月的工作與生活節奏，找出最順暢的執行順序。", "與夥伴一起對齊標準步驟，減少重複溝通的時間成本。", "果斷精簡一個不必要的多餘環節，讓效率大幅提升。"],
+    5: ["彈性調整", "挑選一個想優化的日常習慣，為生活帶來新鮮活力。", "嘗試用新的視角看待眼前的挑戰，往往能發現更省力的做法。", "比較調整前後的時間運用，保留最有感的好習慣。"],
+    6: ["資源累積", "整理近期完成的成績與人脈資產，看見自己的進步。", "與家人或夥伴溝通共同的資源分配，讓彼此都感到安心。", "留下一項可以重複運用的工具或範本，為未來省力。"],
+    7: ["貴人連結", "列出三位想重新聯繫的優質朋友或前輩，主動送上問候。", "約一次有主題的深度交流，彼此交換近期的觀察與資源。", "跟進一件雙方都感興趣的合作方向，讓友誼產生新火花。"],
+    8: ["分工擔當", "盤點手上所有的責任項目，區分輕重緩急。", "將合適的例行事務交接給夥伴，讓自己專注於核心決策。", "核對目前的支援資源與實際負荷，維持健康的平衡狀態。"],
+    9: ["圓滿收尾", "檢視手邊接近完成的承諾，集中精神將它完美交付。", "主動向相關夥伴回報進度，展現高度的專業與可靠性。", "在完成階段任務後為自己安排一段高品質的休息時光。"]
+  },
+  day: {
+    1: ["主動破局", "今天適合先把最重要的一件事推進十分鐘，再處理零碎訊息。", "替團隊或家人做決定前，先聽聽大家的想法會更周全。", "今天跨出的第一步，將為整週定下積極的基調。"],
+    2: ["傾聽共鳴", "今天適合把一件尚未說清楚的事情重新溫和溝通一次。", "給建議前先用自己的話複述對方的重點，能讓對方倍感尊重。", "真誠的傾聽往往能化解許多不必要的誤會。"],
+    3: ["高效交付", "把手上最接近完成的一件事漂亮交出去，累積成就感。", "情緒起伏較大時先沉澱幾分鐘再回覆，溝通會更有溫度。", "今天你的行動力與表達力特別容易感染身邊的人。"],
+    4: ["排定秩序", "今天只聚焦三件最關鍵的事，優先處理會影響他人的環節。", "行程之間預留一段空白緩衝，讓自己保持從容不迫。", "把步驟排清楚，能讓今天的每一份努力都發揮最大價值。"],
+    5: ["靈活轉念", "替卡住的事情尋找第二種切入角度，會有意想不到的驚喜。", "行程若有微調提前通知對方，展現你的體貼與專業。", "保持開放彈性，今天適合嘗試一點不一樣的新做法。"],
+    6: ["照顧資源", "留意時間與精力的分配，把溫暖留給真正值得的人。", "協助別人之前先確認自己的餘裕，讓付出成為一種喜悅。", "今天適合盤點手邊資源，感謝一路支持你的貴人。"],
+    7: ["主動連結", "向一位曾經幫助過你的人傳訊道謝，善意會帶來好運循環。", "聽到轉述的消息先保持客觀求證，用智慧判斷真偽。", "今天一段真誠的對話，可能為你帶來全新的靈感。"],
+    8: ["明確界線", "把一件權責尚不明確的事情溫和談清楚，合作會更順暢。", "承接新任務前先確認可用資源，讓自己穩操勝券。", "懂得適度放下過度負擔，能讓你展現更強的領導魅力。"],
+    9: ["圓滿收斂", "完成一件小承諾並主動通知對方，建立高度信任感。", "先把眼前的事務收尾乾淨，再安心迎接下一個新任務。", "今天適合整理思緒，為階段性的努力畫下漂亮句點。"]
+  },
+  element: {
+    "金": ["原則與果斷", "#475569", "肺部氣息、呼吸道防護與黏膜屏障", "你的命盤「金」能量失衡，執行力與自我要求高，容易因長期緊繃耗損肺氣與呼吸道屏障，建議注重肺部順暢循環與黏膜潤澤補給。"],
+    "水": ["傾聽與循環", "#1d4ed8", "腎氣、循環代謝與深層體內淨化", "你的命盤「水」能量失衡，先天腎氣與循環代謝偏慢，容易出現疲倦感與體內代謝廢物累積，建議優先透過「清血管、清腸道」打好代謝基礎，再進行深層滋養。"],
+    "木": ["成長與舒展", "#15803d", "肝膽元氣、細胞修復與雙眼舒緩", "你的命盤「木」能量偏弱或失衡，肝膽代謝與修復負擔較大，平時思慮多、用眼與用腦強度高，建議補充全效細胞基底營養與護眼配方。"],
+    "火": ["熱情與能量", "#b91c1c", "心脈能量動力、微循環代謝與元氣補給", "你的命盤「火」能量失衡，容易出現能量續航不足、精神易疲倦或微循環偏慢的狀況，建議補充胜肽元氣與促進循環代謝的活力配方。"],
+    "土": ["穩定與代謝", "#b45309", "脾胃運化、腸道淨化與易胖體質管理", "你的命盤「土」能量失衡，脾胃運化與腸道代謝是能量轉化的核心，土弱或失衡最容易引起消化負擔、濕氣囤積與「易胖體質」，建議先清腸道再搭配輕盈餐量管理。"]
+  },
+  // 僅推薦愛樂唯保健食品（融入 Mata 老師專屬五行調理與雙清核心邏輯）
+  healthRx: {
+    "金": [
+      { name: "琥珀暢舒晶凍", tag: "肺部順暢・呼吸守護", desc: "專為肺部與呼吸道循環設計，幫助維持氣息順暢、清潤舒緩，守護日常呼吸健康。", url: "https://alfawise.co/product/%e7%90%a5%e7%8f%80%e6%9a%a2%e8%88%92%e6%99%b6%e5%87%8d/" },
+      { name: "唯煥膠原飲", tag: "黏膜潤澤・元氣底氣", desc: "從內在補充優質胜肽營養，潤澤全身黏膜與組織彈性，強化呼吸道防護屏障。", url: "https://alfawise.co/product/renewal-collagen-drink/" }
+    ],
+    "水": [
+      { name: "昕悅活力飲 (DawnBliss)", tag: "榮獲代謝獎項・清血管基礎", desc: "針對循環代謝偏慢與容易疲倦體質設計，促進全身微循環暢通、幫助代謝體內負擔。", url: "https://alfawise.co/product/dawnbliss/" },
+      { name: "極淨纖果粉 (Auroa)", tag: "雙清黃金搭檔・清腸道基礎", desc: "豐富膳食纖維與植萃精華，溫和淨化腸道環境、幫助排空體內囤積，讓身體恢復輕盈活力。", url: "https://alfawise.co/product/auroa/" }
+    ],
+    "木": [
+      { name: "恆芯營養粉 (Eterna)", tag: "養肝修護・全效細胞營養", desc: "木主肝與生發修復，提供全面性均衡營養補給，從底層滋養元氣、強化肝膽代謝續航力。", url: "https://alfawise.co/product/eterna/" },
+      { name: "唯晶藻萃葉黃素軟膠囊", tag: "肝開竅於目・晶亮守護", desc: "中醫言肝開竅於目，針對高強度用眼與數位螢幕族群，提供晶亮水潤的精準守護。", url: "https://alfawise.co/product/opti-absorb-lutein-x-dha-softgel/" }
+    ],
+    "火": [
+      { name: "唯煥膠原飲", tag: "能量補給・胜肽煥活", desc: "針對火能量不足、容易疲倦消耗的體質，快速補充高吸收胜肽營養，由內點燃飽滿元氣。", url: "https://alfawise.co/product/renewal-collagen-drink/" },
+      { name: "昕悅活力飲 (DawnBliss)", tag: "榮獲代謝獎項・循環動力", desc: "啟動身體微循環與新陳代謝動力，幫助清除血管代謝負擔，全天候維持紅潤好氣色。", url: "https://alfawise.co/product/dawnbliss/" }
+    ],
+    "土": [
+      { name: "極淨纖果粉 (Auroa)", tag: "清腸道基礎・告別囤積", desc: "脾胃失衡最易形成易胖與囤積體質，優先透過高纖植萃清理腸道環境、促進順暢排空。", url: "https://alfawise.co/product/auroa/" },
+      { name: "淨-纖盈S套組 (蜜桃+奶茶)", tag: "易胖體質救星・輕盈管理", desc: "專為脾胃運化慢、容易發胖族群搭配的美味餐量管理組（閃朔蜜桃飲＋閃朔奶茶飲），輕鬆維持理想體態。", url: "https://alfawise.co/product/%e6%b7%a8-%e7%ba%96%e7%9b%88s%e5%a5%97%e7%b5%84-%e8%9c%9c%e6%a1%83%e5%a5%b6-%E8%8C%B6/" }
+    ]
+  },
+  domain: {
+    1: ["自身與承載力", "內在定力較柔和，容易顧及他人感受而延後自己的需求，建議多肯定自身價值。", "具備獨立思考與彈性應變力，能聽進不同意見，在穩健中持續成長。", "自身承載力極強，能同時駕馭多項重任，天生的決策核心；留意適時分享舞台，夥伴會更願意追隨。"],
+    2: ["子女、下屬與當下現金流", "對晚輩或新人的照顧容易分散眼前專注力，建議建立清晰分工，避免事必躬親消耗現金流。", "在團隊培養與日常收入之間能取得不錯的平衡，穩步累積成果。", "非常懂得帶領與培育下屬，能讓團隊逐步分擔重任，創造持續性的穩健回報。"],
+    3: ["事業與伴侶互動", "工作與親密關係有時會爭用同一份時間心力，事前溝通彼此期待能讓感情更甜蜜。", "事業發展與伴侶相處各具空間，既能專注打拼，也能維持溫暖的陪伴品質。", "事業機會多元且具跨界魅力，人際吸引力強；在忙碌之餘留給伴侶專屬時光，幸福感將倍增。"],
+    4: ["健康、升遷與外在名聲", "此宮位能量純淨，代表外在環境變動較溫和，保持規律作息即可穩步向前。", "職責、專業認可與外界期待相當契合，容易在穩健表現中獲得應有的肯定。", "容易被推上受人矚目的舞台，具備強大的影響力與爆發力；保持謙和溝通能化解一切無謂是非。"],
+    5: ["父母、貴人與未來財庫", "與家人情感深厚，財務與資源規劃建議早日建立清晰帳目，為未來預留充足底氣。", "接受長輩貴人支持與回饋家庭之間相當和諧，資源能夠穩健留存。", "長輩緣與外界貴人運極佳，容易獲得經驗傳承與關鍵資源挹注，晚年財庫豐厚。"]
+  },
+  // 缺數直接斷語（非教學口吻）
+  missingDirect: {
+    1: { title: "缺 1｜自主決斷與主見課題", desc: "你天生體貼、善於配合團隊，但遇到關鍵抉擇時容易猶豫或把決定權讓給別人。練習先聽見自己內心真正的聲音，勇敢為自己拍板。" },
+    2: { title: "缺 2｜柔軟表達與情緒共鳴課題", desc: "你做事講求效率與結果，心裡其實很關心對方，但說出口的話有時太直接。在提出解決方案前先給予情感認同，人際與感情會更加分。" },
+    3: { title: "缺 3｜行動節奏與創意落地課題", desc: "你腦中常有許多好想法，但從構思到真正開口或動手之間容易隔了一段猶豫期。給自己設定一個簡單的起跑點，邊做邊調整會更快成功。" },
+    4: { title: "缺 4｜細節規劃與風險控管課題", desc: "你擅長看大方向與抓趨勢，但繁瑣的執行細節、時間表或預算控管容易留到最後才處理。身邊若有一位細心的夥伴互補，事業將如虎添翼。" },
+    5: { title: "缺 5｜方向定力與突破框架課題", desc: "面對多重選項時容易受眼前條件或他人熱情影響，偶爾會覺得每條路都有道理而難以取捨。釐清自己長期的核心目標，就能穩住前進方向。" },
+    6: { title: "缺 6｜資源核算與付出界線課題", desc: "你重情重義、樂於照顧身邊的人，但往往低估了持續付出的時間與金錢成本。學會為自己的資源設定合理界線，才能兼顧關係與富足。" },
+    7: { title: "缺 7｜深度人脈與主動求助課題", desc: "你習慣靠自己扛下問題，即使認識不少人，真正遇到困難時卻很少開口請人幫忙。適度向信任的貴人敞開心扉，你會發現願意拉你一把的人很多。" },
+    8: { title: "缺 8｜權責劃分與抗壓承擔課題", desc: "你對責任的邊界較敏感，有時遲遲不敢輕易承諾，一旦答應又容易把所有重擔往身上扛。事前把授權與分工談清楚，能讓你輕鬆發揮實力。" },
+    9: { title: "缺 9｜成果收尾與大局整合課題", desc: "你擁有豐富的創意與熱情，但在最後一步驗收、交付或整理成果時容易被新事物吸引而分心。養成「先圓滿收尾再開新局」的習慣，成就感會大幅提升。" }
+  },
+  pos: [
+    [1, "父基因（事業起源）", "ABC", "代表你投入一項新事業的初衷與先天賦予的開創模式。"],
+    [2, "母基因（情感與家庭）", "DEF", "代表你在親密關係中的表達方式，以及對家庭的情感連結。"],
+    [3, "主性格（核心靈魂）", "CFG", "代表你最核心的處事風格，也是他人第一眼感受到的鮮明特質。"],
+    [4, "人生過程一（青壯轉折）", "CGH", "代表你從起心動念到付諸實踐的人生前半場修煉與成長。"],
+    [5, "人生過程二（成熟蛻變）", "FGI", "代表環境與關係歷練後，你在人生中後段展現的成熟智慧。"],
+    [6, "子女／團隊下屬", "IHJ", "代表你帶領團隊夥伴與照顧晚輩時的責任感與賦能方式。"],
+    [7, "事業過程一（起步執行）", "ACK", "代表你從有想法到跨出第一步行動時的執行節奏與優勢。"],
+    [8, "事業過程二（擴張應變）", "BCL", "代表事業進入成長期後，你整合人力與應對變化的策略。"],
+    [9, "當下朋友與合作圈", "KLM", "代表你吸引同頻朋友的方式，以及在社群合作中的人際魅力。"],
+    [10, "婚姻過程一（磨合溝通）", "DFN", "代表伴侶之間出現不同觀點時，你習慣的溝通與協調姿態。"],
+    [11, "婚姻過程二（長遠經營）", "EFO", "代表兩人在長期共同生活中，建立默契與維繫溫度的關鍵。"],
+    [12, "未來財富與晚年福報", "NOP", "代表你為未來累積的資源格局、健康底氣與圓滿生活藍圖。"],
+    [13, "隱藏碼（三萬倍能量）", "CFG逐位加倍約化", "代表你骨子裡隱藏的爆發力，熟悉你的人才會看見的深層王牌。"]
+  ],
+  people: [
+    { number: 1, label: "領導開創者", positive: "獨立果斷、自信創新、目標明確", negative: "過度自我、不易低頭或內心孤獨", element: "金" },
+    { number: 2, label: "溫柔溝通者", positive: "善解人意、情緒價值高、協調力強", negative: "容易猶豫、過度在乎他人眼光", element: "水" },
+    { number: 3, label: "行動表達者", positive: "反應敏捷、創意十足、充滿感染力", negative: "容易衝動、情緒來得快去得也快", element: "火" },
+    { number: 4, label: "穩健策劃者", positive: "條理分明、重視細節、執行力踏實", negative: "較為謹慎保守、容易給自己過大壓力", element: "木" },
+    { number: 5, label: "自由領航者", positive: "視野開闊、敢於突破、富有冒險魅力", negative: "偶爾固執己見、不喜受傳統束縛", element: "土" },
+    { number: 6, label: "智慧財富者", positive: "品味出眾、重情顧家、善於創造價值", negative: "追求完美、容易為身邊人過度操心", element: "金" },
+    { number: 7, label: "洞察人脈者", positive: "直覺敏銳、擅長連結貴人、分析力強", negative: "容易思慮過深、內心防線較高", element: "水" },
+    { number: 8, label: "責任掌權者", positive: "抗壓性極強、重承諾、具大將之風", negative: "習慣獨自扛責、不輕易示弱求助", element: "火" },
+    { number: 9, label: "遠見整合者", positive: "格局宏大、樂於助人、善於整合資源", negative: "理想性高、有時容易同時包辦太多事", element: "木" }
+  ],
+  // 81 組聯合密碼（全數潤飾為溫暖、肯定、啟發性的大師語氣）
+  code: {
+    "112": "具備極佳的雙向協調天賦，能把不同立場的想法自然串聯起來。在協助各方溝通時，引導雙方各自確認共識，你的親和力將成為促成合作的關鍵橋樑。",
+    "123": "思維清晰且表達充滿感染力，總能把複雜的想法講得生動好懂。講完一個重點後稍作停頓、給對方消化的空間，你的說服力會更加倍。",
+    "134": "既有靈活的創意點子，又懂得把好方法拆解成可執行的步驟。邀請夥伴一起照著你的藍圖實作，能讓你的好點子快速開花結果。",
+    "145": "習慣先看清大方向，再把細節安排妥當。只要大方向對了就先動手做起來，邊做邊微調，反而會越做越順手。",
+    "156": "擁有堅定的核心原則，同時勇於往熟悉圈子以外拓展新商機。在向遠方開疆闢土的同時，持續維繫重要的核心夥伴，你的版圖將既廣又穩。",
+    "167": "習慣靠自己打好穩固基礎，同時具備吸引貴人主動相助的磁場。大方清楚地表達合作方向，志同道合的夥伴會非常樂意與你並肩前行。",
+    "178": "天生具備串聯人脈與整合資源的領袖氣場。在大型合作中提前確立權責與收益分配，能讓你的團隊發揮出最強大的凝聚力。",
+    "189": "對作品與成果品質有著高標準要求，總能在關鍵時刻親自補上臨門一腳。適度把舞台交給夥伴歷練，你將培育出更多得力助手。",
+    "191": "擁有清晰的個人願景與開創魄力，遇到挑戰時總能堅定前行。在做出重大決策前多聽取一位智囊的視角，你的判斷會更加無懈可擊。",
+    "213": "懂得從互動中敏銳捕捉重點，再順勢帶出自己獨到的主張。給予對方充分表達與提問的空間，會讓你在每一次溝通中都贏得深度信任。",
+    "224": "善於傾聽多方需求，能把服務與細節打磨得無微不至。在貼心照顧他人的同時，也為自己保留專屬的休息時段，能量會更加飽滿。",
+    "235": "臨場反應靈敏，能順著現場氣氛靈活調整溝通節奏。在精彩的交流過後為大家總結核心共識，能讓每一次對話都轉化為實際成果。",
+    "246": "擅長把複雜的選項轉化為對方聽得懂、看得到的實質價值。先傾聽對方最在乎的需求，再呈現量身打造的方案，成交對你而言自然水到渠成。",
+    "257": "既重視做人做事的原則，也十分珍惜與同頻夥伴並肩同行的緣分。分清核心底線與日常習慣的彈性，你的人際關係將更加從容自在。",
+    "268": "天性溫暖樂於照顧身邊的人，具備將資源轉化為共同福祉的能力。在合作前把服務範圍與回饋機制說清楚，能讓你的付出獲得最對等的尊重。",
+    "279": "極具親和力與人際魅力，很容易在自然交流中贏得他人的欣賞與好感。將這份好人緣延伸為明確的合作行動，能為你打開廣闊的事業舞台。",
+    "281": "敢於承接分量十足的重要任務，也擅長整合多方不同的期待。面對大型專案時先確立核心決策節奏，你將展現出令人敬佩的掌舵實力。",
+    "292": "能精準聽懂各方背後的真實需求，並迅速找到資源對接的切入點。安排好團隊分工並為自己留出餘裕，你將成為眾人信賴的靈魂軍師。",
+    "314": "直覺敏銳、想到就想立刻啟動，在實作中能迅速掌握關鍵細節。把第一次嘗試的心得沉澱為標準步驟，下一次複製成功會更加輕鬆。",
+    "325": "思維轉速極快，能把零散的意見瞬間收斂成清晰的行動方向。在提出精彩建議前先確認對方最想解決的核心，你的洞察將更具穿透力。",
+    "336": "行動力與執行效率極高，總能敏銳把眼前的機會轉化為實質成果。在高速前進的節奏中為重要決策留一拍沉澱，每一步都會走得更穩健。",
+    "347": "觀察力入微，總能察覺別人沒說出口的細節與真實感受。用溫暖的一句話先確認彼此心意，你的體貼會讓身邊的人感到無比安心。",
+    "358": "一旦認同目標便願意全力以赴，具備極強的抗壓性與團隊使命感。在接下新重任前先梳理好手邊資源，你的每一次出手都將漂亮得分。",
+    "369": "擅長在日常中發掘多元商機，視野開闊且充滿創造力。挑選最符合長期價值的項目集中火力，你的資源將產生最大化的複利效應。",
+    "371": "擁有獨特的個人表達魅力，喜歡帶著身邊的人朝新方向探索。把腦中的願景畫面清晰描繪出來，夥伴們會非常樂意跟隨你的腳步。",
+    "382": "臨場應變能力極強，面對突發狀況總能迅速找出破局之道。在快速推進的同時給予對方被理解的溫度，能讓團隊在壓力下依然緊密團結。",
+    "393": "勇於多方嘗試、學習力旺盛，總能從不同領域汲取靈感。鎖定一項能持續累積的專業本領深耕，每一次嘗試都會成為你的亮眼作品。",
+    "415": "擅長先從高處看清全局脈絡，再為自己定下清晰的前進路線。設定好明確的啟動時間點，你的周密規劃將轉化為強大的市場競爭力。",
+    "426": "擅長整理龐雜資訊，並用有條理、有溫度的方式讓人信服。精準回應對方最在意的關鍵點，你的專業度會讓人產生高度依賴。",
+    "437": "能把宏大的目標拆解成細膩的團隊分工，讓每個人各司其職。在分派任務時結合夥伴的興趣與專長，團隊的戰鬥力會成倍釋放。",
+    "448": "思慮周密、風險意識強，總能提前為團隊想到各種可能狀況。從最小的驗證步驟開始穩步推進，你的謹慎將成為事業最安全的護城河。",
+    "459": "擅長從零開始建立一套可長可久的運作系統。在追求亮眼成果的同時兼顧團隊的共贏與公平，你的事業將具備極強的生命力。",
+    "461": "懂得權衡手邊各項資源後做出最明智的取捨決策。把背後的考量清晰分享給受影響的夥伴，大家會更理解並支持你的領導。",
+    "472": "能精準整合多方資訊並給出建設性的專業主見。在廣納建言之後堅定說出自己的判斷，你的智慧將成為團隊定海神針。",
+    "483": "能憑藉紮實的專業實力支撐起艱難任務，是團隊最可靠的支柱。在全力支援他人的同時明確自己的權責範圍，你的價值會被更加珍視。",
+    "494": "習慣從多個維度反覆推演，確保每一個環節都萬無一失。把注意力集中在當下能掌控的關鍵行動上，你會發現事情比想像中更順利。",
+    "516": "方向一旦確立便擁有獨立往外開疆闢土的魄力。定期回頭檢視前進航向並調整風帆，你的每一次遠航都將滿載而歸。",
+    "527": "立場清晰、原則分明，同時具備讓人願意信任的穩重氣場。先以開放提問開啟對話，你的核心理念會更容易走進對方心裡。",
+    "538": "想到便全力投入，具備帶動全場氣氛的熱情與衝勁。清晰表達你所期待的進度節奏，能幫助身邊的夥伴更快跟上你的步伐。",
+    "549": "擅長接手既有基礎並進行全面升級與重新規劃。保留過往最珍貴的核心經驗，再注入創新元素，能讓事業煥發全新生機。",
+    "551": "天生具備強大的方向感與決斷力，在關鍵時刻總能果斷拍板。區分核心目標與執行方法的彈性，你的領導魅力將更加所向披靡。",
+    "562": "十分珍惜一路累積下來的資源與情誼，懂得精打細算創造雙贏。在共同運用資源時坦誠分享彼此期待，合作關係會更加長久穩固。",
+    "573": "看重同行夥伴的眼界與格局，擅長吸引高能量的人才聚集。同時給予願意學習的新人成長空間，你的團隊將既有高度又有溫度。",
+    "584": "極具遠見，很早就開始為未來的責任與藍圖做準備。把長遠的宏大目標拆解成今天就能確認的小步驟，每一步都走得踏實而有力量。",
+    "595": "具備強大的團隊凝聚力，能將眾人的力量匯聚向共同願景。在決策前讓不同聲音充分交流，能激發出更具創造力的解決方案。",
+    "617": "樂於主動分享資源與機會，因此容易在各領域結識優質貴人。保持真誠無私的初心，好運與豐盛自然會透過人脈網絡回到你身邊。",
+    "628": "對資源與財務規劃有著高度責任感，清楚透明的溝通能為你贏得信任。把合作範圍與期程明確化，能讓每一次商業往來都愉快順暢。",
+    "639": "喜歡把資源投入在看得到實質成長與價值的事業上。定期回顧並放大那些產生最高效益的投入，你的財富雪球會越滾越大。",
+    "641": "擅長規劃長遠的資源配置，為自己與家人打造穩固的安全感。在涉及親友合作時把情分與制度分開談，既能守護感情又能成就事業。",
+    "652": "對資源運用謹慎而有智慧，懂得為未來預留充足的安全空間。在共同決策時溫和表達自己的底線，能讓合作建立在最健康的基礎上。",
+    "663": "天性熱心、願意為身邊的人全力付出，是大家眼中的溫暖靠山。適度將一次性協助轉化為教會對方獨立的方法，你的愛會更有力量。",
+    "674": "懂得透過日常往來整合各方人脈與資源，創造一加一大於二的效益。在將人情轉化為正式合作前寫下清晰分工，友情與事業都能雙豐收。",
+    "685": "願意把時間與資源投入在真正有意義、能幫助他人的理想上。在成全對方的同時也為自己保留充足能量，你的影響力將持續發光。",
+    "696": "重視長期累積與複利效應，懂得在事業衝刺與生活品質之間尋找平衡。守護好不可妥協的生活儀式感，你的豐盛將既長久又幸福。",
+    "718": "擁有凝聚眾人、帶頭衝鋒的天然魅力，容易被推舉為核心領袖。在接下重任的同時對齊相應的授權與支援，你將帶領團隊創下輝煌戰績。",
+    "729": "擅長透過深度交談拉近彼此距離，很容易與人建立心靈共鳴。在關係升溫時確認彼此的長期方向，這份連結將成為你生命中的重要助力。",
+    "731": "直覺敏銳、反應直接，對信任與真誠有著極高的敏銳度。在面對突發資訊時先核對事實再表達感受，你的洞察力會更加令人信服。",
+    "742": "善於把人脈資源與市場資訊整理成清晰可行的行動方案。帶著具體的雙贏選項與人交流，你會發現身邊處處都是願意協助你的貴人。",
+    "753": "重視原則與真理，在意見交流時總能快速點出核心關鍵。先肯定雙方已經達成的共識再探討差異，你的意見會更容易獲得全場認同。",
+    "764": "具備接手並放大既有資源的慧眼與實力，容易獲得前輩或平台的青睞。事先釐清伴隨而來的責任與目標，你將穩穩接住這份好運。",
+    "775": "重情重義、懂得感恩回饋，身邊總圍繞著一群真誠相待的好友。在珍惜過往情誼的同時也擁抱彼此的成長變化，友誼將歷久彌新。",
+    "786": "容易透過優質合作承接更大的責任與商業機會，貴人運旺盛。合作初期就把成果歸屬與分配原則談妥，能讓團隊長久安心打拼。",
+    "797": "具備跨界整合的超級磁場，能把不同圈子的優秀人才聚集在一起。在熱絡的聚會後約定具體的下一步合作，人脈將立刻轉化為實質成果。",
+    "819": "看見責任便想主動扛起，具備極強的使命感與擔當精神。挑選關鍵任務交給夥伴完整負責，你將從執行者成功蛻變為真正的領航者。",
+    "821": "即使面對高壓環境依然能保持冷靜溝通、促成關鍵決定。在全力回應外界需求的同時，也為自己留一個可以安心傾訴的心靈角落。",
+    "832": "抗壓性極強，壓力一來便能迅速進入戰鬥狀態解決問題。先用簡短清晰的一句話點出當下最核心的需求，團隊會立刻理解並全力配合。",
+    "843": "能在高壓下依然保持條理分明，精準梳理細節並協助團隊落地執行。適時展現你的專業判斷與所需支援，大家會更懂得如何配合你的節奏。",
+    "854": "思慮周全、危機意識強，總能提前預見潛在挑戰並做好萬全準備。把目光聚焦在最核心的突破口上，你的穩健將帶領團隊平安穿越風浪。",
+    "865": "喜歡把權責與資源研究透徹後再全力出擊，做事極具章法。設定好啟動門檻後果斷行動，你的周密準備將轉化為無可匹敵的勝率。",
+    "876": "在合作中願意主動承擔責任，是夥伴心中最值得信賴的定心丸。確保付出與回饋符合雙方的長期期待，這份合作將成為彼此的驕傲。",
+    "887": "具備極高的能量密度與行動韌性，總能扛起別人難以負荷的重任。在日常中適時分享壓力並邀請夥伴協作，你的能量將更加源源不絕。",
+    "898": "執行力驚人，做完一件事立刻銜接下一個目標，永不停止前進。每週為自己精簡一項低效的例行事務，你的時間將創造出更高的價值。",
+    "911": "獨立自主能力極強，習慣靠自己的雙手把事情做到最好。在還沒有遇到困難前就主動邀請一位夥伴參與，你會體驗到團隊合作的輕鬆與樂趣。",
+    "922": "既能看見宏觀全局，又擅長為不同立場的人找到溫暖的溝通說法。在傳達訊息時保持客觀與真誠，你將成為團隊中最受歡迎的協調大師。",
+    "933": "靈感創意源源不絕，起步速度快且充滿熱情。在取得第一次漂亮成果後安排持續跟進，這份關係與商機將為你帶來長遠的回報。",
+    "944": "願意深入研究事物的本質並反覆驗證，具備專家級的鑽研精神。為所學設定一個明確的實戰應用日期，你的知識將立刻變現為影響力。",
+    "955": "目標感極強、視野宏大，天生具備帶領眾人朝共同願景前進的氣場。讓團隊夥伴也分享他們心中的成功畫面，彼此的信念會更加堅定。",
+    "966": "擅長看見現有資源背後的隱藏價值，懂得如何讓資源發揮最大效益。在合作前把投入與分配方式溝通清楚，你的遠見將帶領大家共同致富。",
+    "977": "容易聚集不同背景與立場的優秀人才，具備海納百川的領袖胸懷。分清誰適合精神支持、誰適合承接具體任務，團隊運作會更加順暢。",
+    "988": "韌性十足，遇到任何挫折都擁有重新再來一次的強大心理素質。在重新出發前優化一個關鍵條件，這一次你將直接跨越障礙邁向成功。",
+    "999": "視野廣闊、心懷大愛，覺得許多事情都充滿意義與可能性。鎖定本月最核心的一件大事全力完成，其餘排入清單循序推進，你將無往不利。"
+  },
+  // 案例深度故事（保留精彩細節，語氣潤飾）
+  cases: {
+    "1/415": "#你擅長看見全局，也希望掌握事情的方向\n415結合了4號的規劃能力、1號的自主性，以及5號的方向感。\n面對一項新的事業，你不會只關心眼前能賺多少錢，更會思考這件事情未來能發展到什麼程度、需要哪些資源，以及如何建立一套能夠持續運作的方法。\n當別人還在處理眼前的問題時，你可能已經開始思考如何從制度上解決問題。這正是你在事業上最值得發揮的天賦。\n*給你的大師建議\n當你看得比別人遠、想得比別人多時，試著將宏大的構想拆解成身邊夥伴第一天就能看懂、做得到的簡單步驟，你的遠見將立刻轉化為整個團隊的執行力。",
+    "2/145": "#你習慣用解決問題的方式表達深層關心\n145同樣具有規劃與主導的特質，但出現在婚姻與感情位置時，展現的是無微不至的守護。\n當你在乎一個人時，會很自然地替對方思考未來、安排事情，甚至提前處理他尚未察覺的麻煩。\n*關係中的成長提醒\n有時候另一半需要的除了完美的解決方案，更希望有參與決定的樂趣，或單純希望有人靜靜聽他說話。下次在提供建議前，不妨溫柔地問一句：「你希望我幫你想辦法，還是先聽你說說？」這個小小的轉變，會讓你的用心更容易被對方深深感受到。",
+    "3/551": "#你能定方向，也懂得讓不同意見激發智慧\n551的前兩個5都帶著方向與原則，最後落在1，焦點回到你如何做決定。\n當大家意見分散時，你很快就能抓住問題核心並果斷拍板，這能有效結束沒有結論的會議，展現強大的領袖氣場。\n*給你的大師建議\n在關鍵決策時，試著先邀請每位夥伴說出他們最在意的觀點，自己最後再做總結拍板，既能凝聚人心，又能讓你的決定更加全面周延。",
+    "4/516": "#你想往外走，是為了實現更自由的豐盛\n516從方向、自主走到資源與生活安排。你內心嚮往更廣闊的發展空間，渴望照著自己的理念開創事業，同時為自己與家人累積豐厚的選擇權。\n*給你的大師建議\n每次面對新機會時，優先選擇那個既能發揮你自主創意、又能累積長期被動資源的舞台，你的每一步都會走得越來越自由。",
+    "5/516": "#走了一段路，懂得為自己重新校準方向\n同樣的516，在人生中後段展現的是成熟的人生智慧。經過前期的歷練與投入，你更清楚哪些合作與承諾值得繼續深耕。\n*給你的大師建議\n定期盤點手邊的資源與時間分配，把心力集中在真正同頻、互惠的夥伴身上，你的人生下半場將越活越輕盈豐盛。",
+    "6/663": "#你樂於為夥伴與晚輩撐起一片天\n663放在子女與下屬的位置，展現了極強的責任感與照顧精神。當晚輩或新人遇到困難時，你總是很願意先出資源、出時間幫大家把路鋪平。\n*給你的大師建議\n在給予支援的同時，明確建立培養獨立的里程碑，教會夥伴如何自己解決問題，你既能守護好團隊，又能讓自己的現金流與時間更加自由。",
+    "7/459": "#從無到有之後，建立可複製的成功系統\n459把規劃、方向與整合串在一起。你非常擅長把零散的實戰經驗整理成一套標準流程，讓原本看不出關聯的人與資源有機會匯聚在一起成就大事。\n*給你的大師建議\n將你腦中那些理所當然的成功判斷寫成簡單易懂的指南，讓新人也能照著複製，你的事業版圖將具備無限放大的潛力。",
+    "8/156": "#跨越原有發展範圍，擁抱更廣闊的市場\n156帶有向外發展、探索新環境與拓展資源的強大動能。當現有環境無法滿足你的成長渴望時，你自然會把目光投向跨區域、跨產業、網路事業或全新的高價值社群。\n*給你的大師建議\n保持這份勇於破圈的開創精神，同時建立定期檢視市場回饋的機制，你將成為新領域中的領航者。",
+    "9/966": "#看見合作契機，成為朋友眼中的資源樞紐\n966放在朋友圈，代表你天生具備把人脈與資源串聯起來的慧眼。朋友一提到近期的需求，你腦中立刻就能浮現誰能幫忙、大家如何合作共贏。\n*給你的大師建議\n在替朋友牽線前先確認雙方的合作意願與期待，你的熱心與格局將為你贏得極高的人脈聲望與源源不絕的商機。",
+    "10/156": "#距離、自主與共同生活的智慧平衡\n156放在婚姻位置，代表你對理想的伴侶關係有著現代而開闊的視野——既能彼此深愛支持，又能容納兩個人各自追求事業成長的獨立空間。\n*給你的大師建議\n與伴侶坦誠討論彼此對事業衝刺與家庭陪伴的期待，達成共識後的彼此成全，會讓你們的感情既自由又深厚。",
+    "11/459": "#邀請另一半共同參與生活藍圖的設計\n459在伴侶關係中展現了你強大的統籌與照顧能力，你習慣把預算、行程與未來都安排妥當，讓另一半無後顧之憂。\n*給你的大師建議\n在規劃未來藍圖時，留一塊空白邀請另一半寫下他最想體驗的心願，共同參與的過程會讓彼此的心貼得更近。",
+    "12/696": "#為未來留住豐盛、健康與從容的晚年福報\n696落在未來財富與晚年宮位，象徵你懂得未雨綢繆、持續累積，並清楚知道辛勤耕耘的成果最終要用來享受高品質的自主生活與照顧家人。\n*給你的大師建議\n從現在開始為未來的自己預留健康保養與自由時間的額度，你所期待的圓滿晚年正在一步步實現。",
+    "13/112": "#除了果斷拍板，你還擁有極高段位的協調智慧\n112是551逐位加倍再約化的三萬倍隱藏王牌！外表看似果斷有主見的你，骨子裡其實藏著極細膩的溝通協調天賦。\n*給你的大師建議\n在團隊意見分歧時，先用你112的溫柔傾聽把雙方的顧慮放進同一句話裡，再提出小規模試行的方案，眾人會對你的領導力心服口服。"
+  }
+};
+
+// ==================== 2. 核心演算引擎（完全對齊原版規則） ====================
+const R = n => ((n - 1) % 9 + 9) % 9 + 1;
+const letters = 'ABCDEFGHIJKLMNOP';
+const E_MAP = ['', '金', '水', '火', '木', '土', '金', '水', '火', '木'];
+const CYCLE = ['金', '水', '木', '火', '土'];
+const GROUPS = {
+  '父基因': 'ABC', '母基因': 'DEF', '主性格': 'CFG',
+  '人生過程1': 'CGH', '人生過程2': 'FGI', '子女／下屬': 'IHJ',
+  '事業過程1': 'ACK', '事業過程2': 'BCL', '當下朋友': 'KLM',
+  '婚姻過程1': 'DFN', '婚姻過程2': 'EFO', '未來財富': 'NOP'
+};
+
+function calcChart(y, m, d, overrideYear = null, isLateZi = false, parentM = 0, parentD = 0) {
+  if (isLateZi) {
+    const dt = new Date(Date.UTC(y, m - 1, d + 1));
+    y = dt.getUTCFullYear();
+    m = dt.getUTCMonth() + 1;
+    d = dt.getUTCDate();
+  }
+  if (overrideYear !== null) y = overrideYear;
+  if (y < 1000 || y > 9999) throw new Error('請輸入正確的四位數西元年');
+
+  const a = R(d + parentD);
+  const b = R(m + parentM);
+  const c = R(a + b);
+  const dd = R(Math.floor(y / 100));
+  const e = (y % 100 === 0) ? 5 : R(y % 100);
+  const f = R(dd + e);
+  const g = R(c + f);
+  const h = R(c + g);
+  const i = R(f + g);
+  const j = R(i + h);
+  const k = R(a + c);
+  const l = R(b + c);
+  const mm = R(k + l);
+  const n = R(dd + f);
+  const o = R(e + f);
+  const p = R(n + o);
+
+  const v = { A: a, B: b, C: c, D: dd, E: e, F: f, G: g, H: h, I: i, J: j, K: k, L: l, M: mm, N: n, O: o, P: p };
+  const codes = {};
+  for (const [name, key] of Object.entries(GROUPS)) {
+    codes[name] = [...key].map(ch => v[ch]).join('');
+  }
+  // 隱藏碼：CFG 逐位加倍再約化（不進位）
+  codes['隱藏號'] = [c, f, g].map(x => R(2 * x)).join('');
+
+  // 缺數只統計先天內盤 A-G
+  const innerNums = [a, b, c, dd, e, f, g];
+  const missing = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(num => !innerNums.includes(num));
+
+  // 五行統計 A-P 共 16 位，從主號所屬元素起排 (標準 4 / 3 / 3 / 3 / 3)
+  const counts = Object.fromEntries(CYCLE.map(el => [el, Object.values(v).filter(num => E_MAP[num] === el).length]));
+  const startIdx = CYCLE.indexOf(E_MAP[g]);
+  const balance = Array.from({ length: 5 }, (_, idx) => {
+    const element = CYCLE[(startIdx + idx) % 5];
+    const count = counts[element];
+    const standard = idx === 0 ? 4 : 3;
+    const diff = count - standard;
+    let status = '平衡';
+    if (count === (idx === 0 ? 1 : 0)) status = '極低';
+    else if (count < standard) status = '偏弱';
+    else if (count > standard) status = '偏旺';
+    return { element, count, standard, diff, status };
+  });
+
+  return { v, codes, missing, balance, main: g, dream: R(a + e + g) };
+}
+
+function parseDateStr(str) {
+  if (!str) return null;
+  const m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(str.trim());
+  if (!m) return null;
+  const [y, mo, d] = m.slice(1).map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (y >= 1000 && dt.getUTCFullYear() === y && dt.getUTCMonth() + 1 === mo && dt.getUTCDate() === d) {
+    return [y, mo, d];
+  }
+  return null;
+}
+
+// ==================== 3. 狀態與 UI 互動控制 ====================
+const $ = id => document.getElementById(id);
+let state = {
+  base: null,
+  yearChart: null,
+  monthChart: null,
+  dayChart: null,
+  flowYear: null,
+  queryStr: '',
+  activeTab: 0,
+  periodSubTab: 'year', // 'year' | 'month' | 'day'
+  partnerChart: null,
+  partnerName: '',
+  relationType: 'love'
+};
+
+const TABS = [
+  '① 大師看性格與天賦',
+  '② 十三宮與人生軌跡',
+  '③ 流年・流月・流日運勢',
+  '④ 五行體質與保健處方',
+  '⑤ 雙人關係合盤互動'
+];
+
+// 初始化今天日期（台北時區）
+$('queryDate').value = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date());
+
+// 動態切換雙胞胎父母欄位（先出生填爸爸、後出生填媽媽）
+function toggleParentField() {
+  const mode = Number($('specialMode').value);
+  const wrap = $('parentDateWrap');
+  const label = $('parentDateLabel');
+  const hint = $('parentDateHint');
+  if (mode === 2) {
+    wrap.classList.remove('hidden');
+    label.innerHTML = '<span>👨‍👧</span> 請填寫【爸爸】陽曆生日（雙胞胎先出生）：';
+    hint.textContent = '依五行排盤規則，雙胞胎先出生者（老大）需合併計算【爸爸】的月與日數。';
+  } else if (mode === 3) {
+    wrap.classList.remove('hidden');
+    label.innerHTML = '<span>👩‍👧</span> 請填寫【媽媽】陽曆生日（雙胞胎後出生）：';
+    hint.textContent = '依五行排盤規則，雙胞胎後出生者（老二/老么）需合併計算【媽媽】的月與日數。';
+  } else {
+    wrap.classList.add('hidden');
+  }
+}
+
+// 隨機 1990 年代年輕範例生日體驗
+function loadYoungDemo() {
+  const youngBirthdays = [
+    { name: '陳沐晴', date: '1993-08-19' },
+    { name: '林宇軒', date: '1991-11-06' },
+    { name: '張語彤', date: '1995-04-23' },
+    { name: '黃柏睿', date: '1992-07-14' },
+    { name: '吳思涵', date: '1996-02-28' },
+    { name: '周子翔', date: '1994-10-12' }
+  ];
+  const pick = youngBirthdays[Math.floor(Math.random() * youngBirthdays.length)];
+  $('userName').value = pick.name;
+  $('birthDate').value = pick.date;
+  $('specialMode').value = '0';
+  toggleParentField();
+  calculateAll();
+}
+
+function resetAll() {
+  $('calcForm').reset();
+  $('queryDate').value = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei' }).format(new Date());
+  toggleParentField();
+  state.base = null;
+  state.partnerChart = null;
+  $('summaryBanner').classList.add('hidden');
+  renderNav();
+  renderMain();
+}
+
+$('calcForm').addEventListener('submit', e => {
+  e.preventDefault();
+  calculateAll();
+});
+
+function calculateAll() {
+  try {
+    const bArr = parseDateStr($('birthDate').value);
+    const qArr = parseDateStr($('queryDate').value);
+    if (!bArr || !qArr) throw new Error('請完整輸入陽曆出生日期與查詢日期');
+
+    const mode = Number($('specialMode').value);
+    const pArr = parseDateStr($('parentDate').value);
+    if ((mode === 2 || mode === 3) && !pArr) {
+      throw new Error(mode === 2 ? '請填寫【爸爸】的陽曆生日以完成雙胞胎先出生排盤' : '請填寫【媽媽】的陽曆生日以完成雙胞胎後出生排盤');
+    }
+
+    const [y, m, d] = bArr;
+    const [qy, qm, qd] = qArr;
+    // 每年 10 月 1 日起算次年流年
+    const flowY = qy + (qm >= 10 ? 1 : 0);
+
+    state.queryStr = $('queryDate').value;
+    state.flowYear = flowY;
+    state.base = calcChart(y, m, d, null, mode === 1, mode >= 2 ? pArr[1] : 0, mode >= 2 ? pArr[2] : 0);
+
+    // 計算流年、流月、流日獨立命盤
+    state.yearChart = calcChart(flowY, m, d);
+    state.monthChart = calcChart(qy, m + qm, d);
+    state.dayChart = calcChart(qy, m + qm, d + qd);
+
+    // 依據先天最缺元素微調主題色
+    const zeroEl = state.base.balance.find(x => x.count === 0);
+    if (zeroEl) {
+      document.documentElement.style.setProperty('--theme-primary', DB.element[zeroEl.element][1]);
+    } else {
+      document.documentElement.style.setProperty('--theme-primary', '#165b53');
+    }
+
+    renderSummaryBanner();
+    renderNav();
+    renderMain();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function renderSummaryBanner() {
+  const b = state.base;
+  if (!b) return;
+  const uName = $('userName').value.trim() || '貴賓';
+  const mainPerson = DB.people.find(p => p.number === b.main);
+  const elName = b.balance[0].element;
+  const banner = $('summaryBanner');
+  banner.classList.remove('hidden');
+  banner.innerHTML = `
+    <div class="flex flex-wrap items-center gap-2 sm:gap-4 text-sm">
+      <span class="font-bold text-slate-800">👤 ${uName} 的專屬命盤</span>
+      <span class="text-slate-500">出生：${$('birthDate').value}</span>
+      <span class="px-2.5 py-0.5 rounded-lg font-bold text-white text-xs" style="background: var(--theme-primary);">
+        主性格 ${b.codes['主性格']}（${mainPerson.label} · 五行屬${elName}）
+      </span>
+      <span class="px-2.5 py-0.5 rounded-lg font-bold bg-purple-900 text-amber-300 text-xs">
+        隱藏王牌 ${b.codes['隱藏號']}
+      </span>
+    </div>
+    <div class="text-xs font-medium text-slate-500">
+      流年基準：${state.flowYear} 年（10/1 換年制）
+    </div>
+  `;
+}
+
+function renderNav() {
+  $('mainNav').innerHTML = TABS.map((title, idx) => {
+    const active = state.activeTab === idx;
+    return `
+      <button type="button" onclick="switchTab(${idx})"
+        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+          active
+            ? 'btn-3d text-white shadow-md'
+            : 'bg-white/85 hover:bg-white text-slate-700 border border-slate-200/90 shadow-sm'
+        }">
+        ${title}
+      </button>
+    `;
+  }).join('');
+}
+
+function switchTab(idx) {
+  state.activeTab = idx;
+  renderNav();
+  renderMain();
+}
+
+function switchPeriodSub(sub) {
+  state.periodSubTab = sub;
+  renderMain();
+}
+
+// ==================== 4. 各分頁渲染邏輯 ====================
+function renderMain() {
+  const out = $('reportOutput');
+  if (!state.base) {
+    out.innerHTML = `
+      <div class="card-25d rounded-3xl p-8 sm:p-12 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg" style="background: var(--theme-primary);">🧭</div>
+        <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800">請輸入出生日期，開啟你的遠端命理大師解析</h2>
+        <p class="mt-2 text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+          輸入後系統將立即為你繪製 2.5D 立體倒三角能量盤、揭曉三萬倍隱藏王牌、點破缺數人生盲點，並提供專屬五行體質調理與流年流月流日運勢指引。
+        </p>
+        <button type="button" onclick="loadYoungDemo()" class="mt-5 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm shadow transition cursor-pointer">
+          ✨ 先用隨機年輕範例命盤體驗看看
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  if (state.activeTab === 0) out.innerHTML = renderTabPersonality();
+  else if (state.activeTab === 1) out.innerHTML = renderTabPositionsAndStages();
+  else if (state.activeTab === 2) out.innerHTML = renderTabPeriods();
+  else if (state.activeTab === 3) out.innerHTML = renderTabHealthRx();
+  else if (state.activeTab === 4) out.innerHTML = renderTabCompatibility();
+}
+
+// 分頁 ①：大師看性格與天賦
+function renderTabPersonality() {
+  const b = state.base;
+  const c = b.codes;
+  const mainP = DB.people.find(p => p.number === b.main);
+  const [dreamTitle, dreamDesc] = DB.dream[b.dream];
+  const hiddenCode = c['隱藏號'];
+  const hiddenText = DB.code[hiddenCode] || "這組隱藏密碼蘊含著你平時不輕易顯露的深層智慧與爆發力，在關鍵時刻總能幫助你化險為夷、逆轉勝出。";
+
+  // 缺數直接斷語卡片
+  const missingHtml = b.missing.length === 0
+    ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+         <strong>🎉 恭喜！你的先天內盤 1 至 9 號全數具足（無缺數）：</strong>你天生具備全方位的多元適應力與完整人格光譜，在各個領域都能快速上手並取得平衡。
+       </div>`
+    : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
+        ${b.missing.map(num => {
+          const item = DB.missingDirect[num];
+          return `
+            <div class="p-4 rounded-2xl bg-rose-50/75 border border-rose-200/80 shadow-sm">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center shadow-sm">${num}</span>
+                <h4 class="font-bold text-rose-950 text-sm">${item.title}</h4>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.desc}</p>
+            </div>
+          `;
+        }).join('')}
+       </div>`;
+
+  return `
+    <!-- 2.5D 立體倒三角排盤圖 -->
+    <div class="card-25d rounded-3xl p-5 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <span>📐</span> 2.5D 立體倒三角生命密碼排盤
+        </h2>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+          主性格 ${c['主性格']} · 潛意識本源夢想 ${b.dream} 號
+        </span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 mb-4">
+        上方四柱（A日、B月、D世紀、E年尾）匯聚成父基因（左）與母基因（右），最終凝鍊出中心核心主號 <strong class="text-teal-800">${b.main}</strong>。左側外圍掌管事業與人際，右側外圍掌管婚姻與財庫，下方掌管子女與團隊。
+      </p>
+      ${renderDiagramSvg(b)}
+    </div>
+
+    <!-- 核心雙王牌：主性格 + 隱藏碼（三萬倍力量） -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- 主性格卡片 (7欄) -->
+      <div class="lg:col-span-7 card-25d rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold text-white mb-3" style="background: var(--theme-primary);">
+            核心靈魂主性格 · ${c['主性格']}（${mainPersonLabel(b.main)}）
+          </div>
+          <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-3">
+            當事情需要你做主時，你展現出的天賦氣場
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+            ${DB.code[c['主性格']]}
+          </p>
+          <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200/70 space-y-2 text-sm">
+            <div><strong class="text-teal-900">✨ 你的核心優勢：</strong><span class="text-slate-700">${mainP.positive}</span></div>
+            <div><strong class="text-amber-800">💡 潛意識本源夢想（${b.dream} 號 · ${dreamTitle}）：</strong><span class="text-slate-700">${dreamDesc}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 隱藏碼三萬倍力量王牌卡 (5欄) -->
+      <div class="lg:col-span-5 hidden-trump-card rounded-3xl p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-8 -top-8 w-36 h-36 rounded-full bg-amber-400/15 blur-xl"></div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-bold mb-3">
+            <span>⚡</span> 隱藏碼 · 三萬倍能量王牌
+          </div>
+          <div class="flex items-baseline gap-3 mb-3">
+            <span class="font-serif-tc text-4xl sm:text-5xl font-black text-amber-300 tracking-wider">${hiddenCode}</span>
+            <span class="text-xs text-purple-200">由主性格 ${c['主性格']} 逐位加倍約化</span>
+          </div>
+          <p class="text-sm text-purple-100 leading-relaxed mb-4">
+            ${hiddenText}
+          </p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 text-xs text-amber-100 leading-relaxed">
+          <strong>🔮 大師點睛：</strong>外人初見你時看到的是主性格 <strong class="text-white">${c['主性格']}</strong>，但真正熟悉你、或當你遇到人生重大關卡時，體內這組 <strong class="text-amber-300">${hiddenCode}</strong> 的三萬倍隱藏力量才會全面覺醒！
+        </div>
+      </div>
+    </div>
+
+    <!-- 人生與關係的雙面視角（修正版：不再出現生硬反問句） -->
+    <div class="card-25d rounded-3xl p-6 sm:p-7">
+      <h3 class="font-serif-tc text-lg sm:text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+        <span>⚖️</span> 事業執行與親密關係的雙面能量
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="text-xs font-bold text-teal-800 mb-1">🚀 事業與行動面（碼組 ${c['事業過程2']}）</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${DB.code[c['事業過程2']]}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <div class="text-xs font-bold text-rose-800 mb-1">💞 親密與家庭面（碼組 ${c['母基因']}）</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${getLoveFamilyReading(c['母基因'], 'base')}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/75 border border-amber-200/80">
+          <div class="text-xs font-bold text-amber-900 mb-1">⚠️ 容易卡關的盲點提醒</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            <strong>性格慣性：</strong>平時需留意避免「${mainP.negative}」。<br>
+            <strong>相處建議：</strong>在事業上勇往直前的同時，回到家人與伴侶身邊時，多留一點空間讓對方參與決定，關係會更加和諧甜蜜。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 先天缺數直接解析（無內外盤教學口吻） -->
+    <div class="card-25d rounded-3xl p-6 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h3 class="font-serif-tc text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+          <span>🔍</span> 先天命盤缺數解析（你的人生修煉課題）
+        </h3>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">
+          ${b.missing.length ? '先天缺少數字：' + b.missing.join('、') + ' 號' : '全數圓滿無缺'}
+        </span>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600">
+        命盤中缺少的數字並非代表沒有能力，而是提醒你這幾個領域在人生中特別需要有意識地練習與補強：
+      </p>
+      ${missingHtml}
+    </div>
+  `;
+}
+
+function mainPersonLabel(num) {
+  const p = DB.people.find(x => x.number === num);
+  return p ? p.label : '';
+}
+
+// 專屬情感、婚姻與家庭解析引擎（徹底與事業/團隊分工分家，適用於先天母基因、婚姻宮位、流年流月流日與關係合盤）
+function getLoveFamilyReading(codeStr, contextType = 'period') {
+  const [n1, n2, n3] = [...codeStr].map(Number);
+  const loveCore = {
+    1: "在感情與家庭中主見較鮮明，習慣主動替另一半拿主意。試著多聽聽伴侶或家人的心聲，把決定權分享出去，彼此的心會靠得更近。",
+    2: "在親密關係中格外重視情感交流與被理解的溫度，能敏銳察覺伴侶的情緒需求。溫柔表達內心感受，會讓家人倍感窩心。",
+    3: "在感情互動中充滿熱情與生活情趣，喜歡用行動與言語表達在乎。在情緒起伏時先給彼此一點緩衝空間，相處會更加甜蜜。",
+    4: "習慣用實際行動與周全安排來照顧家人與伴侶，是另一半最可靠的避風港。偶爾放下瑣事、單純享受兩人輕鬆時光，感情會更浪漫。",
+    5: "在感情與家庭生活中渴望新鮮感與自由呼吸的空間，不喜歡一成不變的相處模式。多安排一起出遊或共同體驗新事物，能為關係注入活力。",
+    6: "對伴侶與家庭極具責任感與包容力，總是無微不至地守護身邊所愛的人。記得在付出之餘也好好寵愛自己，讓愛在平衡中長久流動。",
+    7: "在親密關係中重視心靈契合與深度對話，容易看穿對方沒說出口的心事。多一份信任與坦誠分享，會讓伴侶更懂得如何走進你的內心。",
+    8: "在家庭中習慣扛起照顧與穩固生活品質的重擔，對承諾非常看重。適時向伴侶示弱或分享壓力，會讓對方感受到被需要與被信任。",
+    9: "對伴侶與家人充滿包容與大愛，願意成全彼此的夢想與成長。在照顧大家需求的同時，也別忘了把最珍貴的陪伴時間留給最親近的人。"
+  };
+
+  if (contextType === 'base') {
+    const baseIntro = n1 === n2
+      ? `你在親密關係中的態度真誠而專一，`
+      : `你在感情與家庭互動中兼具 ${n1} 號的細膩與 ${n2} 號的特質，`;
+    return baseIntro + loveCore[n3];
+  }
+  if (contextType === 'marriage') {
+    const marriageIntro = n1 === n2
+      ? `進入長期伴侶或婚姻相處時，你的核心互動模式非常穩定，`
+      : `在伴侶磨合與長遠經營中，你會自然展現 ${n1} 號與 ${n2} 號交織的互動風格，`;
+    return marriageIntro + loveCore[n3];
+  }
+  const opener = n1 === n2
+    ? `這段期間你的情感能量集中而純粹，`
+    : `這段期間你在親密互動中兼具 ${n1} 號與 ${n2} 號的特質，`;
+  return opener + loveCore[n3];
+}
+
+// 分頁 ②：十三宮與人生軌跡（修正五大人生軌跡文法與文意，婚姻家庭宮位改走專屬情感解析）
+function renderTabPositionsAndStages() {
+  const b = state.base;
+  const c = b.codes;
+
+  const stages = [
+    {
+      age: "0–20 歲｜原生家庭與性格啟蒙期",
+      focus: "觀察重點：父基因（" + c['父基因'] + "）與母基因（" + c['母基因'] + "）",
+      desc: `青少年時期的你，承襲了父系「${DB.people.find(x => x.number === Number(c['父基因'][2])).label}」的處事底色，以及母系「${DB.people.find(x => x.number === Number(c['母基因'][2])).label}」的情感溫度。這段時期養成的思考習慣，成為你日後面對世界的第一套本能反應。`
+    },
+    {
+      age: "21–35 歲｜獨立闖蕩與情感磨合期",
+      focus: "觀察重點：事業起步（" + c['事業過程1'] + "）與感情磨合（" + c['婚姻過程1'] + "）",
+      desc: `踏入社會後，你在事業起步上展現出「${DB.code[c['事業過程1']]}」的衝勁；同時在親密關係裡，${getLoveFamilyReading(c['婚姻過程1'], 'marriage')}`
+    },
+    {
+      age: "36–50 歲｜事業擴張與家庭承擔期",
+      focus: "觀察重點：事業擴張（" + c['事業過程2'] + "）與長遠經營（" + c['婚姻過程2'] + "）",
+      desc: `進入人生黃金中堅階段，你在事業上懂得「${DB.code[c['事業過程2']]}」；而在家庭與伴侶長遠經營上，${getLoveFamilyReading(c['婚姻過程2'], 'marriage')}`
+    },
+    {
+      age: "51–60 歲｜人生蛻變與智慧沉澱期",
+      focus: "觀察重點：人生過程一（" + c['人生過程1'] + "）與人生過程二（" + c['人生過程2'] + "）",
+      desc: `歷經上半場的耕耘與歷練，你開始懂得為自己做減法，把時間留給真正同頻的事業與親友，將過往經驗轉化為從容優雅的人生智慧。`
+    },
+    {
+      age: "61 歲以上｜傳承賦能與晚年福報期",
+      focus: "觀察重點：團隊晚輩（" + c['子女／下屬'] + "）與未來財富（" + c['未來財富'] + "）",
+      desc: `晚年時期的你，在面對晚輩與後進時展現出「${DB.code[c['子女／下屬']]}」的風範，同時享有「${DB.code[c['未來財富']]}」所帶來的豐盛與自在生活。`
+    }
+  ];
+
+  const posCards = DB.pos.map(([idx, title, formula, meaning]) => {
+    const codeVal = idx === 13 ? c['隱藏號'] : c[Object.keys(GROUPS)[idx - 1]];
+    const caseStory = DB.cases[`${idx}/${codeVal}`];
+    // 第 2 宮（母基因）、第 10 宮（婚姻過程一）、第 11 宮（婚姻過程二）一律使用專屬情感與家庭解析
+    const isLovePos = idx === 2 || idx === 10 || idx === 11;
+    const readingText = isLovePos
+      ? getLoveFamilyReading(codeVal, idx === 2 ? 'base' : 'marriage')
+      : DB.code[codeVal];
+
+    return `
+      <details class="group rounded-2xl bg-white/90 border border-slate-200/90 p-4 shadow-sm">
+        <summary class="flex flex-wrap items-center justify-between gap-2 font-bold text-slate-800 cursor-pointer list-none">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg text-white text-xs font-bold flex items-center justify-center" style="background: var(--theme-primary);">${idx}</span>
+            <span>${title}</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 font-black text-xs tracking-wider">${codeVal}</span>
+          </div>
+          <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">▼ 展開解讀</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-slate-100 text-sm text-slate-700 space-y-2 leading-relaxed">
+          <div class="text-xs text-teal-800 font-semibold">${meaning}（取數位置：${formula}）</div>
+          <p>${readingText}</p>
+          ${caseStory ? `<div class="mt-2 p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/70 text-xs sm:text-sm whitespace-pre-line text-slate-700">${caseStory.replace(/^[#*](.+)$/gm, '<strong class="text-amber-950 block mt-1">$1</strong>')}</div>` : ''}
+        </div>
+      </details>
+    `;
+  }).join('');
+
+  return `
+    <!-- 五大人生階段軌跡 -->
+    <div class="card-25d rounded-3xl p-6 sm:p-8">
+      <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+        <span>⏳</span> 五大人生階段軌跡總覽
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-5">
+        從原生家庭啟蒙、青壯年衝刺到晚年福報，看懂你每個階段的能量重心與蛻變關鍵：
+      </p>
+      <div class="space-y-3.5">
+        ${stages.map(st => `
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-50 to-white border border-slate-200/90">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-slate-900 text-sm sm:text-base">${st.age}</h3>
+              <span class="text-xs font-semibold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-full">${st.focus}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${st.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- 十三宮位深度解析 -->
+    <div class="card-25d rounded-3xl p-6 sm:p-8">
+      <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+        <span>🏛️</span> 十三宮位全息密碼解析
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-4">
+        點擊下方任一宮位，即可查看該領域的專屬三碼組合深度斷語：
+      </p>
+      <div class="space-y-2.5">${posCards}</div>
+    </div>
+  `;
+}
+
+// 分頁 ③：流年・流月・流日獨立運勢（徹底解決點流月流日卻看到流年的問題）
+function renderTabPeriods() {
+  const sub = state.periodSubTab;
+  const chartObj = sub === 'year' ? state.yearChart : (sub === 'month' ? state.monthChart : state.dayChart);
+  const c = chartObj.codes;
+
+  let headerTitle = '';
+  let periodRange = '';
+  let mainTheme = '';
+  let actionCards = '';
+
+  if (sub === 'year') {
+    const [yTitle, yDir, yDo, yAvoid, yEnd] = DB.year[chartObj.main];
+    headerTitle = `${state.flowYear} 流年運勢 · 走入【${chartObj.main} 號 · ${yTitle}】`;
+    periodRange = `能量週期：${state.flowYear - 1} 年 10 月 1 日 至 ${state.flowYear} 年 9 月 30 日（每年 10/1 換流年）`;
+    mainTheme = yDir;
+    actionCards = `
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200">
+          <div class="text-xs font-bold text-emerald-900 mb-1">🌟 今年最該主動爭取</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${yDo}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200">
+          <div class="text-xs font-bold text-rose-900 mb-1">🛡️ 今年尤其要避開的盲點</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${yAvoid}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+          <div class="text-xs font-bold text-amber-900 mb-1">🏆 年底預期收穫</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${yEnd}</p>
+        </div>
+      </div>
+    `;
+  } else if (sub === 'month') {
+    const [mTitle, m1, m2, m3] = DB.month[chartObj.main];
+    headerTitle = `${state.queryStr.slice(0, 7)} 流月運勢 · 走入【${chartObj.main} 號 · ${mTitle}】`;
+    periodRange = `本月能量主題（對照流年 ${state.yearChart.main} 號大方向）`;
+    mainTheme = m1;
+    actionCards = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="p-4 rounded-2xl bg-teal-50/80 border border-teal-200">
+          <div class="text-xs font-bold text-teal-900 mb-1">📅 本月關鍵推進節奏</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${m2}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+          <div class="text-xs font-bold text-amber-900 mb-1">✨ 月底驗收與調整重點</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${m3}</p>
+        </div>
+      </div>
+    `;
+  } else {
+    const [dTitle, d1, d2, d3] = DB.day[chartObj.main];
+    headerTitle = `${state.queryStr} 流日運勢 · 走入【${chartObj.main} 號 · ${dTitle}】`;
+    periodRange = `當日專屬行動能量（對照本月 ${state.monthChart.main} 號節奏）`;
+    mainTheme = d1;
+    actionCards = `
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200">
+          <div class="text-xs font-bold text-indigo-900 mb-1">💬 今日人際與溝通心法</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${d2}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+          <div class="text-xs font-bold text-amber-900 mb-1">🎯 今日開運關鍵提醒</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${d3}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="card-25d rounded-3xl p-6 sm:p-8">
+      <!-- 流年 / 流月 / 流日 獨立切換鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-200">
+        <div>
+          <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800">🗓️ 時運流轉能量導航</h2>
+          <p class="text-xs text-slate-500 mt-0.5">點擊下方按鈕切換不同時間維度的專屬排盤與運勢斷語</p>
+        </div>
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+          <button type="button" onclick="switchPeriodSub('year')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${sub === 'year' ? 'btn-3d text-white shadow' : 'text-slate-600 hover:text-slate-900'}">
+            年度流年 (${state.yearChart.main}號)
+          </button>
+          <button type="button" onclick="switchPeriodSub('month')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${sub === 'month' ? 'btn-3d text-white shadow' : 'text-slate-600 hover:text-slate-900'}">
+            當月流月 (${state.monthChart.main}號)
+          </button>
+          <button type="button" onclick="switchPeriodSub('day')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${sub === 'day' ? 'btn-3d text-white shadow' : 'text-slate-600 hover:text-slate-900'}">
+            今日流日 (${state.dayChart.main}號)
+          </button>
+        </div>
+      </div>
+
+      <!-- 期間運勢主卡片 -->
+      <div class="rounded-2xl p-5 sm:p-6 text-white mb-6 shadow-lg" style="background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);">
+        <div class="text-xs text-amber-300 font-semibold mb-1">${periodRange}</div>
+        <h3 class="font-serif-tc text-xl sm:text-2xl font-bold mb-2">${headerTitle}</h3>
+        <p class="text-sm sm:text-base text-teal-50 leading-relaxed">${mainTheme}</p>
+      </div>
+
+      ${actionCards}
+
+      <!-- 期間重點宮位碼組 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-bold text-teal-800 mb-1">🎯 期間主性格能量（${c['主性格']}）</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${DB.code[c['主性格']]}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-bold text-rose-800 mb-1">💞 期間情感與家庭（${c['母基因']}）</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${getLoveFamilyReading(c['母基因'], 'period')}</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-slate-200">
+          <div class="text-xs font-bold text-indigo-800 mb-1">🤝 期間朋友與合作（${c['當下朋友']}）</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${DB.code[c['當下朋友']]}</p>
+        </div>
+      </div>
+
+      <details class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+        <summary class="font-bold text-sm text-slate-700 cursor-pointer">📐 展開查看此期間的專屬 2.5D 倒三角排盤圖</summary>
+        <div class="mt-4">${renderDiagramSvg(chartObj)}</div>
+      </details>
+    </div>
+  `;
+}
+
+// 分頁 ④：五行體質與保健處方（精準鎖定唯一 1 個最核心破口，只推薦 2 款保健食品）
+function renderTabHealthRx() {
+  const b = state.base;
+  // 找出最關鍵的唯一 1 個五行失衡點：優先找 0 顆（極低），其次找與標準差值絕對值最大的
+  const sorted = [...b.balance].sort((a, z) => {
+    if (a.count === 0 && z.count !== 0) return -1;
+    if (z.count === 0 && a.count !== 0) return 1;
+    return Math.abs(z.diff) - Math.abs(a.diff);
+  });
+  const target = sorted[0];
+  const [elTheme, elColor, organFocus, masterAdvice] = DB.element[target.element];
+  const rxList = DB.healthRx[target.element];
+
+  const barsHtml = b.balance.map((item, idx) => {
+    const pct = Math.min(100, Math.round((item.count / 8) * 100));
+    const isTarget = item.element === target.element;
+    const roleNames = ["自身承載力", "子女與現金流", "事業與伴侶", "健康與升遷", "父母貴人財庫"];
+    return `
+      <div class="p-3.5 rounded-2xl border ${isTarget ? 'bg-amber-50/90 border-amber-400 shadow-sm' : 'bg-white/80 border-slate-200/80'}">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-base" style="color: ${DB.element[item.element][1]}">${item.element}</span>
+            <span class="font-bold text-slate-800">${item.count} 顆</span>
+            <span class="text-xs text-slate-500">（標準參考 ${item.standard} 顆 · ${roleNames[idx]}）</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+            item.status === '平衡' ? 'bg-emerald-100 text-emerald-800' :
+            isTarget ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'
+          }">
+            ${isTarget ? '⚠️ 首要調理焦點 · ' + item.status : item.status}
+          </span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+          <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background: ${DB.element[item.element][1]};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <!-- 五行能量分布總覽 -->
+    <div class="card-25d rounded-3xl p-6 sm:p-8">
+      <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+        <span>🌿</span> 先天五行能量分布（全盤 16 位精算）
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-5">
+        你的核心主號為 <strong class="text-teal-800">${b.main} 號（五行屬${b.balance[0].element}）</strong>。以下從自身出發，依「同我、我生、我剋、剋我、生我」檢視五大人身領域與臟腑能量：
+      </p>
+      <div class="space-y-3">${barsHtml}</div>
+    </div>
+
+    <!-- 大師精準鎖定唯一核心調理處方（僅 2 款保健食品） -->
+    <div class="card-25d rounded-3xl p-6 sm:p-8 border-2 border-amber-300/80">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold mb-3">
+        <span>🩺</span> 大師精準點破 · 最優先調理關鍵
+      </div>
+      <h3 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-2">
+        【五行屬${target.element} · ${target.status}】重點保養部位：${organFocus}
+      </h3>
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+        ${masterAdvice}
+      </p>
+
+      <h4 class="font-bold text-slate-800 text-sm sm:text-base mb-3 flex items-center gap-2">
+        <span>💊</span> 為你精選的日常營養保健搭配（精準 2 款）
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${rxList.map(prod => `
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-white to-teal-50/40 border border-teal-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-800 text-xs font-bold mb-2">✦ ${prod.tag}</span>
+              <h5 class="font-serif-tc text-lg font-bold text-slate-900 mb-1.5">${prod.name}</h5>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${prod.desc}</p>
+            </div>
+            <a href="${prod.url}" target="_blank" rel="noopener noreferrer"
+              class="btn-3d w-full py-2.5 px-4 rounded-xl text-white text-xs sm:text-sm font-bold text-center inline-flex items-center justify-center gap-1.5">
+              <span>查看營養成分與介紹</span> <span>↗</span>
+            </a>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// 分頁 ⑤：雙人關係合盤互動
+function renderTabCompatibility() {
+  const b = state.base;
+  const pChart = state.partnerChart;
+
+  let resultHtml = '';
+  if (pChart) {
+    const pName = state.partnerName || '對方';
+    const uName = $('userName').value.trim() || '你';
+    const el1 = b.balance[0].element;
+    const el2 = pChart.balance[0].element;
+    const relLabel = {
+      love: '💞 感情伴侶與婚姻契合度',
+      business: '🤝 事業合夥與財富共創度',
+      team: '🚀 團隊協作與上下屬默契',
+      family: '🏡 家人親子與日常溝通'
+    }[state.relationType];
+
+    // 五行生剋關係判定
+    const genMap = { '金': '水', '水': '木', '木': '火', '火': '土', '土': '金' };
+    const ctrlMap = { '金': '木', '木': '土', '土': '水', '水': '火', '火': '金' };
+    let elRelation = '';
+    let elAdvice = '';
+    if (el1 === el2) {
+      elRelation = `同頻共振（雙${el1}組合）`;
+      elAdvice = `你們的核心磁場高度相似，想法容易一拍即合、默契十足；在合作或相處時記得主動分工互補，避免同時堅持己見。`;
+    } else if (genMap[el1] === el2) {
+      elRelation = `你生旺對方（${el1}生${el2} · 貴人滋養型）`;
+      elAdvice = `你天生能為${pName}帶來靈感、資源與情緒支持，是對方生命中的大貴人；相處時記得也適度接受對方的回饋，讓愛與能量雙向流動。`;
+    } else if (genMap[el2] === el1) {
+      elRelation = `對方生旺你（${el2}生${el1} · 備受呵護型）`;
+      elAdvice = `${pName}的存在能為你注入源源不絕的能量與助力，在對方面前你可以更放鬆做自己，多表達感謝會讓這段關係更加穩固。`;
+    } else if (ctrlMap[el1] === el2 || ctrlMap[el2] === el1) {
+      elRelation = `磨合激盪型（${el1}與${el2} · 互補成長組合）`;
+      elAdvice = `你們看事情的角度截然不同，正因如此能看見彼此忽略的盲點！只要尊重彼此的處事節奏、把各自擅長的領域分開負責，反而能激盪出最強大的互補戰力。`;
+    }
+
+    const comboMain = R(b.main + pChart.main);
+    const comboDream = R(b.dream + pChart.dream);
+    const isPersonalRel = state.relationType === 'love' || state.relationType === 'family';
+
+    // 針對「感情伴侶 / 家人親子」與「事業合夥 / 團隊協作」分別給出完全專屬的合盤結論
+    const comboMainTitle = isPersonalRel
+      ? `💞 兩人情感互動主磁場：${comboMain} 號（${mainPersonLabel(comboMain)}）`
+      : `🌟 雙人事業合盤核心主號：${comboMain} 號（${mainPersonLabel(comboMain)}）`;
+
+    const comboMainDesc = isPersonalRel
+      ? `你們在感情與家庭生活中的相處主調是 <strong>${comboMain} 號</strong> 能量：彼此相處時容易展現「${DB.people.find(x => x.number === comboMain).positive}」的互動溫度。只要多一份耐心傾聽與貼心回應，這段關係會越來越甜蜜安穩。`
+      : `當你們攜手合作時，外界感受到的共同事業氣場是 <strong>${comboMain} 號</strong> 的能量：具備「${DB.people.find(x => x.number === comboMain).positive}」的特質，非常適合共同朝這個方向分工突破。`;
+
+    const comboDreamTitle = isPersonalRel
+      ? `🏡 兩人共同的情感願景：${comboDream} 號 · ${DB.dream[comboDream][0]}`
+      : `💫 共同事業潛意識願景：${comboDream} 號 · ${DB.dream[comboDream][0]}`;
+
+    const comboDreamDesc = isPersonalRel
+      ? {
+          1: "你們都希望在關係中保有各自的獨立與尊嚴，彼此尊重、互相欣賞，就能走出既自由又深厚的伴侶節奏。",
+          2: "你們內心都渴望被對方溫柔理解與真誠傾聽，每天留一段專屬聊天時光，感情會越來越緊密。",
+          3: "你們重視生活中的儀式感與彼此的肯定，多用讚美與感謝回應對方的用心，家庭氛圍會充滿陽光。",
+          4: "你們渴望一起打造安穩、有規劃的幸福生活藍圖，把日常小事安排得井井有條，會帶給彼此滿滿安全感。",
+          5: "你們喜歡一起探索新鮮事物、為生活注入變化與樂趣，偶爾安排小旅行或新體驗，能讓關係永遠保持熱戀感。",
+          6: "你們都把照顧家人與營造溫馨家庭擺在第一位，這份共同的責任感與愛意，會讓你們的家充滿豐盛與溫暖。",
+          7: "你們追求靈魂層次的深度契合與無條件信任，坦誠分享內心真實想法，會讓你們成為彼此最懂的靈魂伴侶。",
+          8: "你們重視對家庭的承諾與實質生活品質的提升，彼此體諒對方的辛苦與付出，感情會在歲月中越陳越香。",
+          9: "你們對彼此與家人充滿包容與成全，願意支持對方實現心中夢想，這份大愛會讓你們的關係成為身邊人的典範。"
+        }[comboDream]
+      : DB.dream[comboDream][1];
+
+    resultHtml = `
+      <div class="mt-6 space-y-5">
+        <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-teal-900 to-indigo-950 text-white shadow-lg">
+          <div class="text-xs text-amber-300 font-bold mb-1">${relLabel}</div>
+          <h3 class="font-serif-tc text-xl sm:text-2xl font-bold mb-2">
+            ${uName}（${b.main}號 · ${el1}） × ${pName}（${pChart.main}號 · ${el2}）
+          </h3>
+          <div class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200 mb-3">
+            磁場屬性：${elRelation}
+          </div>
+          <p class="text-sm sm:text-base text-teal-50 leading-relaxed">${elAdvice}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold ${isPersonalRel ? 'text-rose-800' : 'text-teal-800'} mb-1">${comboMainTitle}</div>
+            <p class="text-sm text-slate-700 leading-relaxed">${comboMainDesc}</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 shadow-sm">
+            <div class="text-xs font-bold text-amber-900 mb-1">${comboDreamTitle}</div>
+            <p class="text-sm text-slate-700 leading-relaxed">${comboDreamDesc}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="card-25d rounded-3xl p-6 sm:p-8">
+      <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+        <span>💞</span> 雙人關係合盤互動分析
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-5">
+        輸入對方的姓名與陽曆生日，並選擇你們的關係類型，大師立即為你解析雙方的五行生剋磁場與最佳相處策略：
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">對方姓名或暱稱</label>
+          <input id="partnerNameInput" type="text" value="${state.partnerName}" placeholder="例如：王先生 / 合作夥伴" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">對方陽曆出生日期</label>
+          <input id="partnerDateInput" type="date" value="${state.partnerDateStr || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">想測算的關係類型</label>
+          <select id="relationTypeInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
+            <option value="love" ${state.relationType === 'love' ? 'selected' : ''}>💞 感情伴侶 / 婚姻契合</option>
+            <option value="business" ${state.relationType === 'business' ? 'selected' : ''}>🤝 事業合夥 / 商業合作</option>
+            <option value="team" ${state.relationType === 'team' ? 'selected' : ''}>🚀 團隊夥伴 / 上下屬協作</option>
+            <option value="family" ${state.relationType === 'family' ? 'selected' : ''}>🏡 家人親子 / 家庭溝通</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button type="button" onclick="runCompatibility()" class="btn-3d px-6 py-2.5 rounded-xl text-white text-sm font-bold cursor-pointer">
+          🔮 立即解析雙人關係合盤
+        </button>
+      </div>
+
+      ${resultHtml}
+    </div>
+  `;
+}
+
+function runCompatibility() {
+  const pDateStr = $('partnerDateInput').value;
+  const pArr = parseDateStr(pDateStr);
+  if (!pArr) {
+    alert('請先輸入對方的陽曆出生日期');
+    return;
+  }
+  state.partnerName = $('partnerNameInput').value.trim();
+  state.partnerDateStr = pDateStr;
+  state.relationType = $('relationTypeInput').value;
+  state.partnerChart = calcChart(pArr[0], pArr[1], pArr[2]);
+  renderMain();
+}
+
+// ==================== 5. 2.5D 立體倒三角 SVG 排盤圖（徹底解決文字遮擋問題） ====================
+function renderDiagramSvg(x) {
+  // 座標經過精準留白校準，確保外盤標題位於圓圈正上方/正下方不重疊
+  const pts = [
+    [180, 62],  // 0: A (日)
+    [300, 62],  // 1: B (月)
+    [240, 165], // 2: C (父基因)
+    [420, 62],  // 3: D (世紀)
+    [540, 62],  // 4: E (年尾)
+    [480, 165], // 5: F (母基因)
+    [360, 355], // 6: G (核心主號)
+    [428, 468], // 7: H
+    [292, 468], // 8: I
+    [360, 562], // 9: J
+    [135, 265], // 10: K
+    [202, 342], // 11: L
+    [68,  378], // 12: M
+    [518, 342], // 13: N
+    [585, 265], // 14: O
+    [652, 378]  // 15: P
+  ];
+
+  const subLabels = ['A日', 'B月', 'C父', 'D紀', 'E年', 'F母', 'G主號', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P'];
+
+  const nodesSvg = pts.map(([cx, cy], idx) => {
+    const isMain = idx === 6;
+    const isParent = idx === 2 || idx === 5;
+    const r = isMain ? 40 : 31;
+    const fill = isMain ? 'url(#mainGrad)' : (isParent ? '#fffbeb' : '#ffffff');
+    const stroke = isMain ? '#f59e0b' : (isParent ? '#d97706' : 'var(--theme-primary)');
+    const strokeW = isMain ? 4 : 2.5;
+    const textFill = isMain ? '#ffffff' : '#1e293b';
+    const subFill = isMain ? '#fde68a' : '#64748b';
+
+    return `
+      <g transform="translate(${cx}, ${cy})" class="${isMain ? 'node-main-glow' : 'node-shadow'}">
+        <circle r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" />
+        <text text-anchor="middle" y="${isMain ? -11 : -8}" fill="${subFill}" font-size="${isMain ? 12 : 11}" font-weight="700">${subLabels[idx]}</text>
+        <text text-anchor="middle" y="${isMain ? 20 : 16}" fill="${textFill}" font-size="${isMain ? 32 : 24}" font-weight="900">${x.v[letters[idx]]}</text>
+      </g>
+    `;
+  }).join('');
+
+  return `
+    <div class="w-full overflow-x-auto py-2">
+      <svg viewBox="0 0 720 645" class="w-full max-w-2xl mx-auto h-auto select-none" role="img" aria-label="2.5D立體倒三角排盤圖">
+        <defs>
+          <linearGradient id="triMainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e6f4f1" />
+            <stop offset="100%" stop-color="#cce7e1" />
+          </linearGradient>
+          <linearGradient id="triSubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef3c7" />
+            <stop offset="100%" stop-color="#fde68a" />
+          </linearGradient>
+          <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#165b53" />
+            <stop offset="100%" stop-color="#0f3f3a" />
+          </linearGradient>
+        </defs>
+
+        <!-- 主倒三角底圖 -->
+        <path d="M180 62 H540 L360 355 Z" fill="url(#triMainGrad)" stroke="var(--theme-primary)" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M240 165 H480 M300 62 L240 165 M420 62 L480 165 M360 165 V355" stroke="var(--theme-primary)" stroke-width="2.5" stroke-dasharray="5,4" opacity="0.65" />
+
+        <!-- 左右與下方外盤三角 -->
+        <path d="M135 265 L202 342 L68 378 Z" fill="url(#triSubGrad)" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M518 342 L585 265 L652 378 Z" fill="url(#triSubGrad)" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M292 468 L428 468 L360 562 Z" fill="url(#triSubGrad)" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M360 355 L292 468 M360 355 L428 468" stroke="#d97706" stroke-width="2.5" />
+
+        <!-- 外盤位置標題（置於圓圈正上方/正下方充足留白處，絕不遮擋） -->
+        <text x="135" y="218" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">事業・人際外盤</text>
+        <text x="585" y="218" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">婚姻・財庫外盤</text>
+        <text x="360" y="618" text-anchor="middle" fill="#92400e" font-size="13" font-weight="800">子女・團隊執行外盤</text>
+
+        <!-- 16個能量節點 -->
+        ${nodesSvg}
+      </svg>
+    </div>
+  `;
+}
+</script>
+</body>
 </html>
