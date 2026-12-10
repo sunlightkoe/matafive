@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="AI168知命" />
   <meta name="application-name" content="AI168知命" />
   <meta name="theme-color" content="#165b53" />
-  <title>AI168｜MATA五行知命系統（大師正式版）</title>
+  <title>AI168｜MATA五行知命系統（大師正式版 V3.2）</title>
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
   <link id="appleIconLink" rel="apple-touch-icon" href="" />
   <link id="manifestLink" rel="manifest" href="" />
@@ -80,6 +80,13 @@
     .node-main-glow {
       filter: drop-shadow(0px 8px 14px rgba(217, 119, 6, 0.42));
     }
+    /* 右側滑出式抽屜選單與背景遮罩過場動畫 */
+    #drawerBackdrop {
+      transition: opacity 0.3s ease;
+    }
+    #rightDrawer {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: white !important; padding-bottom: 0 !important; }
@@ -92,9 +99,9 @@
 </head>
 <body class="min-h-screen antialiased pb-24 md:pb-16">
 
-  <!-- 頂部品牌識別列（含三語切換與雙分享按鈕） -->
-  <div class="max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 no-print">
-    <div class="flex items-center gap-2.5">
+  <!-- 頂部品牌識別列（手機版精簡為 Logo + 網站名稱 + 右上角三條線選單） -->
+  <div class="max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-md border border-amber-200/80 flex items-center justify-center shrink-0">
         <!-- 專屬 AI 168 金色向量標誌 -->
         <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="AI 168 Logo">
@@ -105,35 +112,118 @@
               <stop offset="100%" stop-color="#ca8a04" />
             </linearGradient>
           </defs>
-          <!-- A 字外框（右側留出金弧穿過缺口） -->
           <path d="M 46 115 L 88 33 Q 100 14 112 33 L 141 90" fill="none" stroke="url(#ai168Gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M 151 110 L 155 118" fill="none" stroke="url(#ai168Gold)" stroke-width="14" stroke-linecap="round" />
-          <!-- i 圓點與直柱 -->
           <circle cx="100" cy="64" r="10.5" fill="url(#ai168Gold)" />
           <path d="M 92 84 Q 100 79 108 84 L 108 110 L 92 115 Z" fill="url(#ai168Gold)" />
-          <!-- 流線金色弧線 -->
           <path d="M 18 124 Q 98 134 180 62 Q 124 148 18 124 Z" fill="url(#ai168Gold)" />
-          <!-- 168 數字 -->
           <text x="100" y="176" text-anchor="middle" fill="url(#ai168Gold)" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="3">168</text>
         </svg>
       </div>
-      <span class="font-bold tracking-wide text-slate-800" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</span>
-      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200" data-i18n="versionTag">大師正式版 V3.1</span>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-bold tracking-wide text-slate-800 truncate" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</span>
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 shrink-0" data-i18n="versionTag">大師正式版 V3.2</span>
+      </div>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <!-- 繁中 / 简中 一鍵切換 + 國際多語系瀏覽器一鍵翻譯教學按鈕 -->
+
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- 首頁頂部直接保留三語切換鈕（手機與桌機皆可一鍵切換） -->
       <div class="inline-flex rounded-xl bg-white/90 border border-slate-200 p-0.5 shadow-sm text-xs font-bold">
-        <button type="button" onclick="setLanguage('zh-TW')" id="lang-zh-TW" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer">繁中</button>
-        <button type="button" onclick="setLanguage('zh-CN')" id="lang-zh-CN" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">简中</button>
-        <button type="button" onclick="openTranslateGuide()" class="px-2.5 py-1 rounded-lg text-teal-800 hover:bg-teal-50 transition cursor-pointer flex items-center gap-1" title="Foreign Friends: One-Click Full Page Translation Guide">
-          <span>🌐</span><span>EN / Translate</span>
+        <button type="button" onclick="setLanguage('zh-TW')" id="lang-zh-TW" class="px-2 sm:px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer">繁中</button>
+        <button type="button" onclick="setLanguage('zh-CN')" id="lang-zh-CN" class="px-2 sm:px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">简中</button>
+        <button type="button" onclick="openTranslateGuide()" class="px-2 sm:px-2.5 py-1 rounded-lg text-teal-800 hover:bg-teal-50 transition cursor-pointer flex items-center gap-1" title="Foreign Friends: One-Click Full Page Translation Guide">
+          <span>🌐</span><span class="hidden sm:inline">EN</span>
         </button>
       </div>
-      <button type="button" onclick="shareWebsite()" class="px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 shadow-sm transition cursor-pointer flex items-center gap-1">
-        <span>🔗</span> <span data-i18n="shareSiteBtn">分享網站</span>
+
+      <!-- 右上角三條線漢堡選單按鈕（點擊展開右側導覽選單） -->
+      <button type="button" id="menuToggleBtn" onclick="openRightDrawer()" aria-label="開啟功能選單" aria-expanded="false" aria-controls="rightDrawer"
+        class="w-10 h-10 rounded-xl bg-white hover:bg-amber-50 text-slate-800 border border-slate-200/90 shadow-sm flex flex-col items-center justify-center gap-1.5 transition cursor-pointer">
+        <span class="w-5 h-0.5 bg-slate-800 rounded-full"></span>
+        <span class="w-5 h-0.5 bg-slate-800 rounded-full"></span>
+        <span class="w-5 h-0.5 bg-slate-800 rounded-full"></span>
       </button>
     </div>
   </div>
+
+  <!-- 右側滑出式選單背景遮罩 -->
+  <div id="drawerBackdrop" onclick="closeRightDrawer()" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs opacity-0 no-print" aria-hidden="true"></div>
+
+  <!-- 右側滑出式品牌導覽抽屜（AI168 主網站風格） -->
+  <aside id="rightDrawer" role="dialog" aria-modal="true" aria-label="AI168 功能與服務選單"
+    class="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-sm bg-white shadow-2xl border-l border-slate-200 translate-x-full flex flex-col no-print">
+    <!-- 抽屜頂部品牌標題與關閉按鈕 -->
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 to-amber-50/40">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-white p-1 shadow-xs border border-amber-200 flex items-center justify-center">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 46 115 L 88 33 Q 100 14 112 33 L 141 90" fill="none" stroke="#eab308" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 151 110 L 155 118" fill="none" stroke="#eab308" stroke-width="14" stroke-linecap="round" />
+            <circle cx="100" cy="64" r="10.5" fill="#eab308" />
+            <path d="M 92 84 Q 100 79 108 84 L 108 110 L 92 115 Z" fill="#eab308" />
+            <path d="M 18 124 Q 98 134 180 62 Q 124 148 18 124 Z" fill="#eab308" />
+            <text x="100" y="176" text-anchor="middle" fill="#eab308" font-family="Arial Black, sans-serif" font-weight="900" font-size="44" letter-spacing="3">168</text>
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-slate-900" data-i18n="drawerTitle">AI168 智庫導覽中心</div>
+          <div class="text-[11px] text-slate-500">MATA五行知命 · 人生有局</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeRightDrawer()" aria-label="關閉選單"
+        class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- 抽屜可捲動內容區 -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+
+      <!-- 三、AI168 統一會員功能預留區（明確標示串接準備中，無假登入誤導） -->
+      <section id="ai168MemberSlot" class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-teal-950 text-white shadow-md border border-amber-400/30">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
+            <span>🔐</span> AI168 統一會員通行證
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-teal-200 border border-white/15">
+            SSO 服務即將開放
+          </span>
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed mb-3">
+          未來將透過統一身分驗證服務，實現 <strong>AI168、MATA五行知命及人生有局</strong> 跨平台共用帳號與雲端命盤同步。
+        </p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="AI168AuthBridge.openLogin()" class="py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition cursor-pointer">
+            會員登入（預留）
+          </button>
+          <button type="button" onclick="AI168AuthBridge.openRegister()" class="py-2 px-3 rounded-xl bg-amber-400/90 hover:bg-amber-400 text-slate-950 text-xs font-bold transition cursor-pointer">
+            註冊帳號（預留）
+          </button>
+        </div>
+        <div class="mt-2 text-[11px] text-amber-200/85">
+          ※ 正式會員驗證系統串接中，目前尚未開放建立帳號，您的命盤資料皆安全保存於本機瀏覽器。
+        </div>
+      </section>
+
+      <!-- 原本主畫面的六大功能導覽膠囊全部整合至此，讓首頁更清爽 -->
+      <section class="space-y-2">
+        <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase px-1">命盤解析與功能導覽</div>
+        <div id="drawerNav" class="flex flex-col gap-2"></div>
+      </section>
+
+      <!-- 推廣分享與平台導航 -->
+      <section class="space-y-2 pt-3 border-t border-slate-100">
+        <div class="text-[11px] font-bold tracking-wider text-slate-400 uppercase px-1">推廣分享與平台導航</div>
+        <button type="button" onclick="closeRightDrawer();shareWebsite()" class="w-full p-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>🔗</span> <span data-i18n="shareSiteBtn">分享網站給好友</span>
+        </button>
+        <a href="https://ai168.tw" target="_blank" rel="noopener noreferrer"
+          class="btn-3d w-full p-3 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <span>🏠</span> <span data-i18n="backMainSite">返回 AI168 主網站 (ai168.tw)</span>
+        </a>
+      </section>
+    </div>
+  </aside>
 
   <div class="max-w-5xl mx-auto px-4">
     <!-- 頂部輸入與大師排盤控制面板 -->
@@ -215,10 +305,7 @@
       <div id="summaryBanner" class="hidden mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3"></div>
     </header>
 
-    <!-- 五大分頁導覽膠囊 -->
-    <nav id="mainNav" class="no-print flex flex-wrap gap-2 mb-6" aria-label="報告導覽分頁"></nav>
-
-    <!-- 報告主內容容器（螢幕互動模式） -->
+    <!-- 報告主內容容器（螢幕互動模式，原本中間一排六顆膠囊已移入右側選單讓畫面更清爽） -->
     <main id="reportOutput" class="space-y-6"></main>
 
     <!-- 列印專用完整四合一報告書容器（平時隱藏，列印或存PDF時自動輸出 ①+②+③+④ 全套內容） -->
@@ -298,13 +385,90 @@
   </div>
 
 <script>
-// ==================== 0. 多語系（繁中 / 简中）與分享・全套列印引擎 ====================
+// ==================== 0. 右側滑出選單控制 & AI168 統一會員預留介面 ====================
+// 【會員整合預留接口】未來串接 AI168 / MATA五行知命 / 人生有局 統一身分驗證服務（SSO）時，直接對接此物件
+const AI168AuthBridge = {
+  isConnected: false,
+  ssoEndpoint: '', // 預留統一驗證服務端點（例如：https://auth.ai168.tw）
+  currentUser: null,
+  openLogin() {
+    closeRightDrawer();
+    showToast('🔐 AI168 統一會員登入服務即將開放（未來將與 ai168.tw 及人生有局共用帳號）');
+  },
+  openRegister() {
+    closeRightDrawer();
+    showToast('📝 AI168 統一會員註冊服務串接準備中，目前免註冊即可免費使用完整排盤與本機檔案庫');
+  },
+  onAuthStateChanged(user) {
+    this.currentUser = user;
+  }
+};
+
+function openRightDrawer() {
+  const drawer = $('rightDrawer');
+  const backdrop = $('drawerBackdrop');
+  const btn = $('menuToggleBtn');
+  if (!drawer || !backdrop) return;
+
+  renderNav();
+
+  backdrop.classList.remove('hidden');
+  requestAnimationFrame(() => {
+    backdrop.classList.remove('opacity-0');
+    drawer.classList.remove('translate-x-full');
+  });
+  document.body.style.overflow = 'hidden';
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+
+function closeRightDrawer() {
+  const drawer = $('rightDrawer');
+  const backdrop = $('drawerBackdrop');
+  const btn = $('menuToggleBtn');
+  if (!drawer || !backdrop) return;
+
+  backdrop.classList.add('opacity-0');
+  drawer.classList.add('translate-x-full');
+  document.body.style.overflow = '';
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  setTimeout(() => {
+    backdrop.classList.add('hidden');
+  }, 300);
+}
+
+function drawerGoTab(tabIdx) {
+  closeRightDrawer();
+  switchTab(tabIdx);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 支援按 ESC 鍵關閉右側滑出選單或確認彈窗
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    const drawer = $('rightDrawer');
+    if (drawer && !drawer.classList.contains('translate-x-full')) {
+      closeRightDrawer();
+    }
+    const confirmM = $('confirmModal');
+    if (confirmM && !confirmM.classList.contains('hidden')) {
+      confirmM.classList.add('hidden');
+    }
+    const transM = $('translateGuideModal');
+    if (transM && !transM.classList.contains('hidden')) {
+      transM.classList.add('hidden');
+    }
+  }
+});
+
+// ==================== 0.1 多語系（繁中 / 简中）與分享・全套列印引擎 ====================
 let currentLang = 'zh-TW';
 
 const I18N = {
   'zh-TW': {
     brandTitle: 'AI168 ｜ MATA五行知命系統',
-    versionTag: '大師正式版 V3.1',
+    versionTag: '大師正式版 V3.2',
+    drawerTitle: 'AI168 智庫導覽中心',
+    backMainSite: '返回 AI168 主網站',
     shareSiteBtn: '分享網站',
     shareReportBtn: '分享我的命盤報告',
     printAllBtn: '列印完整報告（①～④全套）',
@@ -313,7 +477,9 @@ const I18N = {
   },
   'zh-CN': {
     brandTitle: 'AI168 ｜ MATA五行知命系统',
-    versionTag: '大师正式版 V3.1',
+    versionTag: '大师正式版 V3.2',
+    drawerTitle: 'AI168 智库导航中心',
+    backMainSite: '返回 AI168 主网站',
     shareSiteBtn: '分享网站',
     shareReportBtn: '分享我的命盘报告',
     printAllBtn: '打印完整报告（①～④全套）',
@@ -554,11 +720,16 @@ function setLanguage(lang) {
   currentLang = lang;
   ['zh-TW', 'zh-CN'].forEach(code => {
     const btn = $('lang-' + code);
-    if (!btn) return;
-    if (code === lang) {
-      btn.className = 'px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer';
-    } else {
-      btn.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    const dBtn = $('drawer-lang-' + code);
+    if (btn) {
+      btn.className = code === lang
+        ? 'px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer'
+        : 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    }
+    if (dBtn) {
+      dBtn.className = code === lang
+        ? 'py-2 rounded-lg bg-teal-700 text-white transition cursor-pointer'
+        : 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
     }
   });
 
@@ -592,6 +763,7 @@ function setLanguage(lang) {
   renderNav();
   renderMain();
   if ($('inputHeader')) translateDOMTree($('inputHeader'));
+  if ($('rightDrawer')) translateDOMTree($('rightDrawer'));
 
   if (lang === 'zh-CN') showToast('已切换为简体中文全站显示');
   else showToast('已切換為繁體中文顯示');
@@ -1360,16 +1532,21 @@ function renderSpecialAlerts(b) {
 function renderNav() {
   const tabLabels = (I18N[currentLang] && I18N[currentLang].tabs) ? I18N[currentLang].tabs : TABS;
   updateBottomNav();
-  $('mainNav').innerHTML = tabLabels.map((title, idx) => {
+  const drawerNav = $('drawerNav');
+  if (!drawerNav) return;
+  const countBadge = profiles().length;
+  drawerNav.innerHTML = tabLabels.map((title, idx) => {
     const active = state.activeTab === idx;
+    const extra = idx === 5 ? `<span class="text-xs px-2 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-teal-50 text-teal-800'}">${countBadge} 筆</span>` : `<span class="text-xs opacity-70">➔</span>`;
     return `
-      <button type="button" onclick="switchTab(${idx})"
-        class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+      <button type="button" onclick="drawerGoTab(${idx})"
+        class="w-full px-4 py-3 rounded-2xl text-sm font-bold transition cursor-pointer flex items-center justify-between text-left ${
           active
             ? 'btn-3d text-white shadow-md'
-            : 'bg-white/85 hover:bg-white text-slate-700 border border-slate-200/90 shadow-sm'
+            : 'bg-slate-50 hover:bg-teal-50/80 text-slate-800 border border-slate-200/80'
         }">
-        ${title}
+        <span>${title}</span>
+        ${extra}
       </button>
     `;
   }).join('');
@@ -2749,6 +2926,7 @@ function autoEnabled() {
 function setAuto(v) {
   try {
     localStorage.setItem('ai168.auto', v ? 'on' : 'off');
+    if ($('drawerAutoCheck')) $('drawerAutoCheck').checked = v;
     showToast(v ? '✅ 已開啟：下次進入自動載入本人命盤' : '已關閉自動載入本人命盤');
   } catch (e) {
     showToast('⚠️ 無法儲存設定');
