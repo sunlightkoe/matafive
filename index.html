@@ -82,15 +82,18 @@
     }
     @media print {
       .no-print { display: none !important; }
-      body { background: white; }
-      .card-25d { box-shadow: none; border: 1px solid #ddd; }
+      body { background: white !important; padding-bottom: 0 !important; }
+      .card-25d { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 16px !important; }
+      #reportOutput { display: none !important; }
+      #printAllOutput { display: block !important; }
+      .print-section-break { page-break-before: always; break-before: page; }
     }
   </style>
 </head>
 <body class="min-h-screen antialiased pb-16">
 
-  <!-- 頂部品牌識別列 -->
-  <div class="max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+  <!-- 頂部品牌識別列（含三語切換與雙分享按鈕） -->
+  <div class="max-w-5xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 no-print">
     <div class="flex items-center gap-2.5">
       <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-md border border-amber-200/80 flex items-center justify-center shrink-0">
         <!-- 專屬 AI 168 金色向量標誌 -->
@@ -114,119 +117,394 @@
           <text x="100" y="176" text-anchor="middle" fill="url(#ai168Gold)" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="44" letter-spacing="3">168</text>
         </svg>
       </div>
-      <span class="font-bold tracking-wide text-slate-800">AI168 ｜ MATA五行知命系統</span>
-      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">大師正式版 V2.5</span>
+      <span class="font-bold tracking-wide text-slate-800" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</span>
+      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200" data-i18n="versionTag">大師正式版 V2.5</span>
     </div>
-    <div id="consultantBadge" class="text-xs font-medium text-teal-800 bg-teal-50/90 border border-teal-200/80 px-3 py-1 rounded-full shadow-sm">
-      專屬命理智庫 · 遠端精準解析
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- 繁中 / 简中 / English 三語系一鍵切換 -->
+      <div class="inline-flex rounded-xl bg-white/90 border border-slate-200 p-0.5 shadow-sm text-xs font-bold">
+        <button type="button" onclick="setLanguage('zh-TW')" id="lang-zh-TW" class="px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer">繁中</button>
+        <button type="button" onclick="setLanguage('zh-CN')" id="lang-zh-CN" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">简中</button>
+        <button type="button" onclick="setLanguage('en')" id="lang-en" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">EN</button>
+      </div>
+      <button type="button" onclick="shareWebsite()" class="px-3 py-1 rounded-full text-xs font-bold bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 shadow-sm transition cursor-pointer flex items-center gap-1">
+        <span>🔗</span> <span data-i18n="shareSiteBtn">分享網站</span>
+      </button>
     </div>
   </div>
 
   <div class="max-w-5xl mx-auto px-4">
-    <!-- 2.5D 主視覺橫幅 -->
-    <header class="relative overflow-hidden rounded-3xl p-6 sm:p-10 text-white shadow-2xl my-3" style="background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);">
-      <div class="pointer-events-none absolute -right-12 -top-12 w-64 h-64 rounded-full border border-white/15 bg-white/5"></div>
-      <div class="pointer-events-none absolute right-10 -bottom-20 w-80 h-80 rounded-full border border-amber-300/20 bg-amber-400/5"></div>
-      
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+    <!-- 頂部輸入與大師排盤控制面板 -->
+    <header class="card-25d rounded-3xl p-5 sm:p-8 mb-6 no-print">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200/80">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-medium tracking-wider mb-3 border border-white/20">
-            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-            AI168 專屬智庫 · 知命 · 知時 · 知行 · V2.5 正式版
-          </div>
-          <h1 class="font-serif-tc text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-            看懂天賦密碼，掌握流年順勢而為
+          <h1 class="font-serif-tc text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+            AI168｜MATA五行知命系統
           </h1>
-          <p class="mt-2.5 text-sm sm:text-base text-teal-50/90 max-w-2xl leading-relaxed">
-            從先天性格底牌、隱藏三萬倍能量，到流年、流月、流日運勢轉折與五行身心調理，為你精準導航每一步。
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600">
+            結合東方五行智慧與現代行動心理學 · 專屬生命藍圖、流年運勢與保健調理導航
           </p>
         </div>
-        <div class="no-print shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
-          <button type="button" onclick="loadYoungDemo()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="loadYoungDemo()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center gap-1.5">
             <span>✨</span> 隨機年輕範例命盤體驗
+          </button>
+          <button type="button" onclick="resetAll()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            清除重設
           </button>
         </div>
       </div>
-    </header>
 
-    <!-- 輸入控制台卡片 -->
-    <section class="card-25d rounded-3xl p-5 sm:p-7 my-5 no-print">
-      <form id="calcForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">你的姓名（選填，用於報告抬頭）</label>
-            <input id="userName" type="text" placeholder="例如：林小姐 / 陳先生" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">陽曆出生日期 <span class="text-rose-500">*</span></label>
-            <input id="birthDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">運勢查詢基準日 <span class="text-rose-500">*</span></label>
-            <input id="queryDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">出生時辰與雙胞胎校正</label>
-            <select id="specialMode" onchange="toggleParentField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/90 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 text-sm">
-              <option value="0">一般出生（非晚子時 / 非雙胞胎）</option>
-              <option value="1">晚子時出生（23:00–23:59，自動加一日）</option>
-              <option value="2">雙胞胎先出生（老大，合爸爸生日）</option>
-              <option value="3">雙胞胎後出生（老二/老么，合媽媽生日）</option>
-            </select>
-          </div>
+      <form id="calcForm" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+        <div class="lg:col-span-3">
+          <label for="userName" class="block text-xs font-bold text-slate-600 mb-1.5">姓名或暱稱（選填）</label>
+          <input id="userName" type="text" placeholder="例如：陳小姐 / 貴賓" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
         </div>
 
-        <!-- 雙胞胎父母生日專屬動態欄位 -->
-        <div id="parentDateWrap" class="hidden rounded-2xl bg-amber-50/90 border border-amber-200 p-4 transition-all">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <label id="parentDateLabel" for="parentDate" class="text-sm font-bold text-amber-900 flex items-center gap-1.5">
-              <span>👨‍👧</span> 請填寫【爸爸】陽曆生日：
-            </label>
-            <input id="parentDate" type="date" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <span id="parentDateHint" class="text-xs text-amber-800">雙胞胎先出生者，依五行排盤規則需合併計算【爸爸】的月與日數。</span>
-          </div>
+        <div class="lg:col-span-3">
+          <label for="birthDate" class="block text-xs font-bold text-slate-600 mb-1.5">陽曆（國曆）出生日期 <span class="text-rose-500">*</span></label>
+          <input id="birthDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <p class="text-xs text-slate-500">
-            ※ 系統自動依每年 10 月 1 日切換次年流年能量場，日期運算全程於本機即時完成。
-          </p>
-          <div class="flex items-center gap-2.5">
-            <button type="button" onclick="resetAll()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 text-sm font-medium transition cursor-pointer">
-              清除重填
-            </button>
-            <button type="submit" class="btn-3d px-6 py-2.5 rounded-xl text-white text-sm font-bold tracking-wide cursor-pointer flex items-center gap-2">
-              <span>🔮</span> 立即開啟大師命盤解析
-            </button>
-          </div>
+        <div class="lg:col-span-2">
+          <label for="queryDate" class="block text-xs font-bold text-slate-600 mb-1.5">流年流月查詢基準日</label>
+          <input id="queryDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="specialMode" class="block text-xs font-bold text-slate-600 mb-1.5">特殊出生時辰／雙胞胎校正</label>
+          <select id="specialMode" onchange="toggleParentField()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
+            <option value="0">一般出生（非子時/雙胞胎）</option>
+            <option value="1">晚子時出生（23:00–23:59）</option>
+            <option value="2">雙胞胎【先出生者】需加爸爸生日</option>
+            <option value="3">雙胞胎【後出生者】需加媽媽生日</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2">
+          <button type="submit" class="btn-3d w-full py-2.5 px-4 rounded-xl text-white font-bold text-sm tracking-wide cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🔮</span> 立即排盤解析
+          </button>
+        </div>
+
+        <!-- 雙胞胎專用父母生日欄位（動態顯示） -->
+        <div id="parentDateWrap" class="hidden sm:col-span-2 lg:col-span-12 p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center gap-3">
+          <label id="parentDateLabel" for="parentDate" class="text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1.5 shrink-0">
+            <span>👨‍👧</span> 請填寫【爸爸】陽曆生日：
+          </label>
+          <input id="parentDate" type="date" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40" />
+          <span id="parentDateHint" class="text-xs text-amber-800">雙胞胎先出生者，依五行排盤規則需合併計算【爸爸】的月與日數。</span>
         </div>
       </form>
-    </section>
 
-    <!-- 命盤摘要橫條 -->
-    <div id="summaryBanner" class="hidden card-25d rounded-2xl px-5 py-3.5 my-4 flex flex-wrap items-center justify-between gap-3 border-l-4" style="border-left-color: var(--theme-primary);"></div>
+      <!-- 快速命盤摘要橫幅 -->
+      <div id="summaryBanner" class="hidden mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3"></div>
+    </header>
 
-    <!-- 五大諮詢動線導覽列 -->
-    <nav id="mainNav" class="no-print flex flex-wrap gap-2 my-4"></nav>
+    <!-- 五大分頁導覽膠囊 -->
+    <nav id="mainNav" class="no-print flex flex-wrap gap-2 mb-6" aria-label="報告導覽分頁"></nav>
 
-    <!-- 報告主內容容器 -->
+    <!-- 報告主內容容器（螢幕互動模式） -->
     <main id="reportOutput" class="space-y-6"></main>
 
-    <!-- 底部品牌聲明 -->
-    <footer class="mt-12 pt-6 border-t border-slate-300/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <!-- 列印專用完整四合一報告書容器（平時隱藏，列印或存PDF時自動輸出 ①+②+③+④ 全套內容） -->
+    <div id="printAllOutput" class="hidden space-y-6"></div>
+
+    <!-- 底部品牌聲明與多功能分享／列印工具列 -->
+    <footer class="mt-12 pt-6 border-t border-slate-300/70 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <div>
-        <strong class="text-slate-700">AI168 ｜ MATA五行知命系統</strong> · 結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。
+        <strong class="text-slate-700" data-i18n="brandTitle">AI168 ｜ MATA五行知命系統</strong> · <span data-i18n="footerNote">結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。</span>
       </div>
-      <div class="no-print flex items-center gap-2">
-        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium shadow-sm cursor-pointer">
-          🖨️ 列印完整報告 / 存成 PDF
+      <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="shareReportSummary()" class="px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-300 hover:bg-teal-100 text-teal-900 font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <span>📤</span> <span data-i18n="shareReportBtn">分享我的命盤報告</span>
+        </button>
+        <button type="button" onclick="shareWebsite()" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 font-bold shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <span>🔗</span> <span data-i18n="shareSiteBtn">分享網站給好友</span>
+        </button>
+        <button type="button" onclick="printFullReport()" class="btn-3d px-4 py-2 rounded-xl text-white font-bold shadow-md transition cursor-pointer flex items-center gap-1.5">
+          <span>🖨️</span> <span data-i18n="printAllBtn">列印完整報告（①～④全套）</span>
         </button>
       </div>
     </footer>
   </div>
 
+  <!-- 輕量提示氣泡（取代 alert，支援複製成功與操作提示） -->
+  <div id="toastMsg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold shadow-2xl border border-amber-400/40 transition-all"></div>
+
 <script>
-// ==================== 0. 動態生成 AI 168 桌面 App 圖示與瀏覽器 Favicon ====================
+// ==================== 0. 多語系（繁中 / 简中 / EN）與分享・全套列印引擎 ====================
+let currentLang = 'zh-TW';
+
+const I18N = {
+  'zh-TW': {
+    brandTitle: 'AI168 ｜ MATA五行知命系統',
+    versionTag: '大師正式版 V2.5',
+    shareSiteBtn: '分享網站',
+    shareReportBtn: '分享我的命盤報告',
+    printAllBtn: '列印完整報告（①～④全套）',
+    footerNote: '結合東方五行智慧與現代行動心理學，協助你認識自我優勢、順應流年節奏。',
+    tabs: ["① 大師看性格與天賦", "② 十三宮與人生軌跡", "③ 流年・流月・流日", "④ 五行體質與保健處方", "⑤ 雙人關係合盤互動"]
+  },
+  'zh-CN': {
+    brandTitle: 'AI168 ｜ MATA五行知命系统',
+    versionTag: '大师正式版 V2.5',
+    shareSiteBtn: '分享网站',
+    shareReportBtn: '分享我的命盘报告',
+    printAllBtn: '打印完整报告（①～④全套）',
+    footerNote: '结合东方五行智慧与现代行动心理学，协助你认识自我优势、顺应流年节奏。',
+    tabs: ["① 大师看性格与天赋", "② 十三宫与人生轨迹", "③ 流年・流月・流日", "④ 五行体质与保健处方", "⑤ 双人关系合盘互动"]
+  },
+  'en': {
+    brandTitle: 'AI168 | MATA Five-Element Life Matrix',
+    versionTag: 'Master Edition V2.5',
+    shareSiteBtn: 'Share Site',
+    shareReportBtn: 'Share My Report',
+    printAllBtn: 'Print Full Report (Parts 1–4)',
+    footerNote: 'Integrating Eastern Five-Element Wisdom with Modern Behavioral Psychology for Life & Wellness Navigation.',
+    tabs: ["① Personality & Talents", "② 13 Palaces & Life Stages", "③ Yearly / Monthly / Daily", "④ Five-Element Wellness Rx", "⑤ Dual Compatibility"]
+  }
+};
+
+// 高精度常用繁簡轉換字庫（覆蓋命理、五行、健康與全站文案）
+const T2S_MAP = {
+  '體':'体','系':'系','統':'统','師':'师','盤':'盘','命':'命','運':'运','勢':'势','數':'数','學':'学',
+  '陰':'阴','陽':'阳','氣':'气','質':'质','處':'处','方':'方','雙':'双','關':'关','係':'系','互':'互',
+  '動':'动','宮':'宫','軌':'轨','跡':'迹','隱':'隐','藏':'藏','碼':'码','萬':'万','倍':'倍','力':'力',
+  '量':'量','王':'王','牌':'牌','缺':'缺','臨':'临','門':'门','喜':'喜','慶':'庆','福':'福','祿':'禄',
+  '壽':'寿','人':'人','生':'生','之':'之','坑':'坑','警':'警','示':'示','掃':'扫','描':'描','偵':'侦',
+  '測':'测','外':'外','地':'地','財':'财','富':'富','磁':'磁','場':'场','離':'离','家':'家','開':'开',
+  '發':'发','跨':'跨','區':'区','域':'域','營':'营','網':'网','路':'路','事':'事','業':'业','全':'全',
+  '球':'球','個':'个','千':'千','避':'避','險':'险','借':'借','錢':'钱','保':'保','車':'车','輕':'轻',
+  '易':'易','承':'承','諾':'诺','長':'长','途':'途','飛':'飞','行':'行','頂':'顶','級':'级','銀':'银',
+  '搬':'搬','工':'工','健':'健','康':'康','養':'养','完':'完','美':'美','主':'主','義':'义','過':'过',
+  '勞':'劳','預':'预','血':'血','壓':'压','腦':'脑','管':'管','放':'放','手':'手','得':'得','心':'心',
+  '水':'水','火':'火','衝':'冲','情':'情','緒':'绪','提':'提','醒':'醒','順':'顺','境':'境','時':'时',
+  '口':'口','才':'才','驚':'惊','大':'大','引':'引','爆':'爆','拉':'拉','扯':'扯','呼':'呼','吸':'吸',
+  '投':'投','資':'资','自':'自','己':'己','越':'越','旺':'旺','忌':'忌','諱':'讳','委':'委','屈':'屈',
+  '省':'省','等':'等','形':'形','象':'象','習':'习','成':'成','伴':'伴','侶':'侣','後':'后','天':'天',
+  '補':'补','轉':'转','公':'公','式':'式','利':'利','他':'他','儲':'储','備':'备','專':'专','屬':'属',
+  '指':'指','含':'含','加':'加','分':'分','享':'享','好':'好','觀':'观','念':'念','協':'协','助':'助',
+  '身':'身','邊':'边','解':'解','決':'决','困':'困','惑':'惑','批':'批','填':'填','先':'先','口':'口',
+  '點':'点','睛':'睛','初':'初','見':'见','到':'到','真':'真','正':'正','熟':'熟','悉':'悉','遇':'遇',
+  '重':'重','關':'关','卡':'卡','內':'内','這':'这','組':'组','才':'才','會':'会','面':'面','覺':'觉',
+  '直':'直','看':'看','堅':'坚','強':'强','背':'背','低':'低','潮':'潮','耗':'耗','號':'号','領':'领',
+  '導':'导','創':'创','者':'者','溫':'温','柔':'柔','溝':'沟','通':'通','表':'表','達':'达','穩':'稳',
+  '策':'策','劃':'划','由':'由','航':'航','智':'智','慧':'慧','察':'察','脈':'脉','責':'责','任':'任',
+  '掌':'掌','權':'权','遠':'远','整':'整','合':'合','為':'为','痛':'痛','破':'破','局':'局','道':'道',
+  '表':'表','面':'面','上':'上','總':'总','是':'是','果':'果','斷':'断','獨':'独','立':'立','像':'像',
+  '能':'能','當':'当','一':'一','但':'但','其':'其','實':'实','底':'底','常':'常','有':'有','種':'种',
+  '凡':'凡','只':'只','靠':'靠','沒':'没','替':'替','我':'我','擔':'担','孤':'孤','感':'感','寧':'宁',
+  '可':'可','悶':'闷','著':'着','頭':'头','硬':'硬','扛':'扛','也':'也','不':'不','願':'愿','示':'示',
+  '弱':'弱','求':'求','持':'持','照':'照','的':'的','方':'方','才':'才','對':'对','無':'无','中':'中',
+  '把':'把','想':'想','幫':'帮','推':'推','讓':'让','累':'累','疲':'疲','憊':'惫','並':'并','而':'而',
+  '允':'允','許':'许','信':'信','賴':'赖','半':'半','試':'试','說':'说','出':'出','現':'现','並':'并',
+  '單':'单','懂':'懂','察':'察','言':'言','色':'色','了':'了','了':'了','全':'全','怕':'怕','開':'开',
+  '往':'往','肚':'肚','子':'子','裡':'里','吞':'吞','在':'在','夜':'夜','深':'深','靜':'静','反':'反',
+  '覆':'覆','回':'回','話':'话','疑':'疑','哪':'哪','做':'做','夠':'够','期':'期','配':'配','失':'失',
+  '去':'去','原':'原','本':'本','界':'界','線':'线','甚':'甚','至':'至','抑':'抑','衡':'衡','善':'善',
+  '良':'良','需':'需','要':'要','長':'长','鋒':'锋','芒':'芒','從':'从','今':'今','起':'起','答':'答',
+  '應':'应','別':'别','前':'前','問':'问','句':'句','件':'件','顧':'顾','受':'受','活':'活','意':'意',
+  '很':'很','多':'多','少':'少','知':'知','易':'易','焦':'焦','慮':'虑','安':'安','旦':'旦','達':'达',
+  '預':'预','期':'期','或':'或','付':'付','熱':'热','瞬':'瞬','間':'间','掉':'掉','進':'进','谷':'谷',
+  '急':'急','明':'明','來':'来','又':'又','懊':'懊','悔':'悔','否':'否','定':'定','程':'程','安':'安',
+  '靜':'静','沉':'沉','澱':'淀','慢':'慢','清':'清','值':'值','向':'向','習':'习','慣':'惯','所':'所',
+  '細':'细','節':'节','風險':'风险','腦':'脑','袋':'袋','塞':'塞','看':'看','似':'似','冷':'冷','經':'经',
+  '緊':'紧','繃':'绷','狀':'状','態':'态','最':'最','苦':'苦','控':'控','踏':'踏','還':'还','由':'由',
+  '收':'收','拾':'拾','殘':'残','高':'高','標':'标','準':'准','演':'演','變':'变','施':'施','因':'因',
+  '害':'害','錯':'错','機':'机','步':'步','算':'算','百':'百','屬':'属','於':'于','交':'交','還':'还',
+  '給':'给','彈':'弹','性':'性','鬆':'松','瀟':'潇','灑':'洒','懼':'惧','平':'平','庸':'庸','困':'困',
+  '住':'住','現':'现','瑣':'琐','綁':'绑','死':'死','產':'产','窒':'窒','息':'息','逃':'逃','切':'切',
+  '挫':'挫','煩':'烦','躁':'躁','衝':'冲','同':'同','抓':'抓','致':'致','散':'散','難':'难','耕':'耕',
+  '選':'选','擇':'择','底':'底','先':'先','穩':'稳','項':'项','累':'累','積':'积','根':'根','基':'基',
+  '將':'将','未':'未','翱':'翱','翔':'翔','靠':'靠','山':'山','總':'总','擺':'摆','扮':'扮','角':'角',
+  '酸':'酸','被':'被','理':'理','所':'所','然':'然','反':'反','挑':'挑','剔':'剔','寒':'寒','苛':'苛',
+  '背':'背','越':'越','珍':'珍','惜':'惜','愛':'爱','私':'私','久':'久','流':'流','練':'练','分':'分',
+  '疼':'疼','尊':'尊','擁':'拥','透':'透','敏':'敏','銳':'锐','直':'直','正':'正','難':'难','敞':'敞',
+  '扉':'扉','隨':'随','和':'和','相':'相','處':'处','築':'筑','道':'道','牆':'墙','防':'防','疲':'疲',
+  '躲':'躲','世':'世','推':'推','少':'少','孤':'孤','援':'援','放':'放','負':'负','界':'界','零':'零',
+  '兩':'两','位':'位','驗':'验','友':'友','卸':'卸','連':'连','結':'结','帶':'带','破':'破','突':'突',
+  '既':'既','然':'然','底':'底','傲':'傲','越':'越','艱':'艰','面':'面','咬':'咬','牙':'牙','關':'关',
+  '外':'外','以':'以','無':'无','摧':'摧','卻':'却','爆':'爆','眠':'眠','無':'无','壓':'压','旦':'旦',
+  '臨':'临','亮':'亮','紅':'红','燈':'灯','親':'亲','近':'近','耐':'耐','認':'认','休':'休','息':'息',
+  '減':'减','損':'损','價':'价','度':'度','懂':'懂','借':'借','躍':'跃','升':'升','懷':'怀','忍':'忍',
+  '幫':'帮','煩':'烦','惱':'恼','都':'都','關':'关','結':'结','果':'果','夢':'梦','進':'进','一':'一',
+  '再':'再','耽':'耽','擱':'搁','掏':'掏','空':'空','精':'精','雜':'杂','火':'火','落':'落','貴':'贵',
+  '留':'留','感':'感','恩':'恩','拒':'拒','絕':'绝','消':'消','請':'请','焦':'焦','考':'考','驗':'验',
+  '驗':'验','基':'基','父':'父','母':'母','魂':'魂','靈':'灵','折':'折','青':'青','壯':'壮','蛻':'蜕',
+  '熟':'熟','成':'成','子':'子','女':'女','團':'团','隊':'队','下':'下','步':'步','擴':'扩','張':'张',
+  '應':'应','當':'当','朋':'朋','圈':'圈','婚':'婚','姻':'姻','磨':'磨','長':'长','晚':'晚','年':'年',
+  '報':'报','歲':'岁','啟':'启','蒙':'蒙','闖':'闯','蕩':'荡','黃':'黄','金':'金','堅':'坚','階':'阶',
+  '段':'段','智慧':'智慧','傳':'传','賦':'赋','綜':'综','覽':'览','宮':'宫','全':'全','息':'息','展':'展',
+  '讀':'读','取':'取','週':'周','月':'月','日':'日','主題':'主题','對':'对','照':'照','大':'大','節':'节',
+  '奏':'奏','突':'突','口':'口','收':'收','穫':'获','穿':'穿','調整':'调整','庫':'库','矩':'矩','陣':'阵',
+  '質':'质','保':'保','健':'健','處':'处','腎':'肾','肺':'肺','肝':'肝','膽':'胆','脾':'脾','胃':'胃',
+  '腸':'肠','飲':'饮','粉':'粉','凍':'冻','膠':'胶','原':'原','飲':'饮','葉':'叶','黃':'黄','素':'素',
+  '軟':'软','囊':'囊','淨':'净','纖':'纤','盈':'盈','套':'套','組':'组','蜜':'蜜','桃':'桃','奶':'奶',
+  '茶':'茶','查看':'查看','營':'营','養':'养','成':'成','介':'介','紹':'绍','雙':'双','合':'合','契':'契',
+  '商':'商','協':'协','作':'作','上':'上','屬':'属','默':'默','親':'亲','暱':'昵','稱':'称','切':'切',
+  '換':'换','即':'即','更':'更','新':'新','立':'立','析':'析','融':'融','洽':'洽','共':'共','振':'振',
+  '生':'生','摩':'摩','擦':'擦','雷':'雷','法':'法','神':'神','隊':'队','合成':'合成','願':'愿','景':'景',
+  '列':'列','印':'印','完':'完','整':'整','存':'存','姓':'姓','名':'名','選':'选','陽':'阳','曆':'历',
+  '出':'出','生':'生','期':'期','查':'查','詢':'询','準':'准','辰':'辰','胞':'胞','胎':'胎','校':'校',
+  '爸':'爸','媽':'妈','清':'清','除':'除','重':'重','啟':'启','隨':'随','機':'机','範':'范','例':'例',
+  '體':'体','驗':'验','賓':'宾','專屬':'专属'
+};
+
+function toSimplified(str) {
+  if (!str) return str;
+  return str.replace(/[\u4e00-\u9fa5]/g, ch => T2S_MAP[ch] || ch);
+}
+
+function showToast(msg) {
+  const el = $('toastMsg');
+  if (!el) return;
+  el.textContent = currentLang === 'zh-CN' ? toSimplified(msg) : msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  ['zh-TW', 'zh-CN', 'en'].forEach(code => {
+    const btn = $('lang-' + code);
+    if (!btn) return;
+    if (code === lang) {
+      btn.className = 'px-2.5 py-1 rounded-lg bg-teal-700 text-white transition cursor-pointer';
+    } else {
+      btn.className = 'px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+    }
+  });
+
+  // 更新靜態介面文字
+  const dict = I18N[lang] || I18N['zh-TW'];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+
+  // 重新渲染導覽列與主內容
+  renderNav();
+  renderMain();
+  if (lang === 'zh-CN') showToast('已切换为简体中文显示');
+  else if (lang === 'en') showToast('Switched to English Interface');
+  else showToast('已切換為繁體中文顯示');
+}
+
+// 一鍵複製輔助（相容 iframe 與手機瀏覽器）
+function copyTextSafe(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg);
+  } catch (err) {
+    showToast('請長按複製連結分享給好友');
+  }
+  document.body.removeChild(ta);
+}
+
+// 分享網站（優先呼叫手機原生分享選單，桌機自動複製推廣網址）
+function shareWebsite() {
+  const shareUrl = window.location.href.split('#')[0];
+  const shareTitle = 'AI168｜MATA五行知命系統（大師正式版）';
+  const shareText = '推薦你免費體驗「AI168｜MATA五行知命系統」，輸入陽曆生日立刻解鎖你的三萬倍隱藏密碼、五福缺數提醒與專屬五行健康調理！';
+
+  if (navigator.share) {
+    navigator.share({ title: shareTitle, text: shareText, url: shareUrl }).catch(() => {});
+  } else {
+    copyTextSafe(`${shareTitle}\n${shareText}\n👉 立即免費測算：${shareUrl}`, '✅ 推廣網址已複製！可直接貼到 LINE / 微信分享給好友');
+  }
+}
+
+// 分享我的命盤摘要報告
+function shareReportSummary() {
+  if (!state.base) {
+    showToast('⚠️ 請先輸入生日完成排盤，即可一鍵分享你的專屬命盤報告！');
+    return;
+  }
+  const b = state.base;
+  const uName = $('userName').value.trim() || '貴賓';
+  const priorityEl = [...b.balance].sort((x, y) => (x.count === 0 ? -100 : x.diff * 10) - (y.count === 0 ? -100 : y.diff * 10))[0];
+  const shareUrl = window.location.href.split('#')[0];
+
+  let summary = `🔮【AI168｜MATA五行知命專屬報告】\n` +
+    `👤 命主：${uName}\n` +
+    `✨ 核心主性格：${b.codes['主性格']}（${b.main}號${mainPersonLabel(b.main)} · 五行屬${b.balance[0].element}）\n` +
+    `⚡ 三萬倍隱藏王牌：${b.codes['隱藏號']}\n` +
+    `💫 潛意識本源夢想：${b.dream}號（${DB.dream[b.dream][0]}）\n` +
+    `🔍 先天缺數提醒：${b.missing.length ? b.missing.join('、') + '號' : '五福俱全（無缺數）'}\n` +
+    `🗓️ ${state.flowYear}流年運勢：走【${state.yearChart.main}號 · ${DB.year[state.yearChart.main][0]}】\n` +
+    `🌿 五行優先保養：【五行屬${priorityEl.element}（${priorityEl.status}）】\n` +
+    `👉 我也來測算我的生命密碼：${shareUrl}`;
+
+  if (currentLang === 'zh-CN') summary = toSimplified(summary);
+
+  if (navigator.share) {
+    navigator.share({ title: `${uName} 的 AI168 五行知命報告`, text: summary }).catch(() => {});
+  } else {
+    copyTextSafe(summary, '✅ 專屬命盤摘要報告已複製！可直接貼給好友或顧問');
+  }
+}
+
+// 一鍵列印完整報告（自動組合 ①性格天賦 + ②十三宮軌跡 + ③流年流月流日 + ④五行體質保健，若有測⑤雙人合盤也一併列入）
+function printFullReport() {
+  if (!state.base) {
+    showToast('⚠️ 請先輸入出生日期完成排盤，再列印完整報告書！');
+    return;
+  }
+  const uName = $('userName').value.trim() || '貴賓';
+  const origSub = state.periodSubTab;
+
+  // 依序產生三大時間維度（流年 + 流月 + 流日）完整內容
+  state.periodSubTab = 'year';
+  const yearHtml = renderTabPeriods();
+  state.periodSubTab = 'month';
+  const monthHtml = renderTabPeriods();
+  state.periodSubTab = 'day';
+  const dayHtml = renderTabPeriods();
+  state.periodSubTab = origSub;
+
+  const part1 = renderTabPersonality();
+  const part2 = renderTabPositionsAndStages();
+  const part4 = renderTabHealthRx();
+  const part5 = state.partnerChart ? `<div class="print-section-break">${renderTabCompatibility()}</div>` : '';
+
+  let fullHtml = `
+    <div class="p-6 border-b-2 border-teal-800 mb-6 flex items-center justify-between">
+      <div>
+        <div class="text-xs font-bold text-teal-800 tracking-widest">AI168 ｜ MATA五行知命系統 · 專屬完整報告書</div>
+        <h1 class="font-serif-tc text-2xl font-black text-slate-900 mt-1">${uName} 的生命密碼與五行健康全息解析</h1>
+        <div class="text-xs text-slate-600 mt-1">出生日期：${$('birthDate').value} ｜ 查詢基準日：${state.queryStr} ｜ 報告包含：①性格天賦 ②十三宮軌跡 ③流年流月流日 ④五行保健處方${state.partnerChart ? ' ⑤雙人關係合盤' : ''}</div>
+      </div>
+      <div class="text-right text-xs font-bold text-amber-800">AI168 專屬智庫<br>知命 · 知時 · 知行</div>
+    </div>
+    <div>${part1}</div>
+    <div class="print-section-break">${part2}</div>
+    <div class="print-section-break space-y-6">
+      <h2 class="font-serif-tc text-xl font-bold text-slate-900 border-l-4 border-teal-700 pl-3">③ 流年・流月・流日三維時運完整解析</h2>
+      ${yearHtml}
+      ${monthHtml}
+      ${dayHtml}
+    </div>
+    <div class="print-section-break">${part4}</div>
+    ${part5}
+  `;
+
+  if (currentLang === 'zh-CN') fullHtml = toSimplified(fullHtml);
+  $('printAllOutput').innerHTML = fullHtml;
+
+  setTimeout(() => {
+    window.print();
+  }, 150);
+}
+
+// ==================== 1. 動態生成 AI 168 桌面 App 圖示與瀏覽器 Favicon ====================
 (function initBrandIcons() {
   const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
     <defs>
@@ -784,18 +1062,20 @@ function runCalculation() {
   renderMain();
 }
 
-$('calcForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const mode = Number($('specialMode').value);
-  if ((mode === 2 || mode === 3) && !parseDateStr($('parentDate').value)) {
-    const targetName = mode === 2 ? '爸爸' : '媽媽';
-    $('parentDate').focus();
-    const hint = $('parentDateHint');
-    hint.innerHTML = `<span class="text-rose-600 font-bold">⚠️ 請先填寫【${targetName}】的陽曆出生日期，才能完成雙胞胎精準合盤！</span>`;
-    return;
-  }
-  runCalculation();
-});
+if ($('calcForm')) {
+  $('calcForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const mode = Number($('specialMode').value);
+    if ((mode === 2 || mode === 3) && !parseDateStr($('parentDate').value)) {
+      const targetName = mode === 2 ? '爸爸' : '媽媽';
+      $('parentDate').focus();
+      const hint = $('parentDateHint');
+      hint.innerHTML = `<span class="text-rose-600 font-bold">⚠️ 請先填寫【${targetName}】的陽曆出生日期，才能完成雙胞胎精準合盤！</span>`;
+      return;
+    }
+    runCalculation();
+  });
+}
 
 // 特殊聯合碼「實戰避險與轉運密技」自動偵測引擎（源自手冊高頻實戰案例）
 function renderSpecialAlerts(b) {
@@ -871,7 +1151,8 @@ function renderSpecialAlerts(b) {
 }
 
 function renderNav() {
-  $('mainNav').innerHTML = TABS.map((title, idx) => {
+  const tabLabels = (I18N[currentLang] && I18N[currentLang].tabs) ? I18N[currentLang].tabs : TABS;
+  $('mainNav').innerHTML = tabLabels.map((title, idx) => {
     const active = state.activeTab === idx;
     return `
       <button type="button" onclick="switchTab(${idx})"
@@ -901,7 +1182,7 @@ function switchPeriodSub(sub) {
 function renderMain() {
   const out = $('reportOutput');
   if (!state.base) {
-    out.innerHTML = `
+    const welcomeHtml = `
       <div class="card-25d rounded-3xl p-8 sm:p-12 text-center">
         <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg" style="background: var(--theme-primary);">🧭</div>
         <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-slate-800">請輸入出生日期，開啟你的遠端命理大師解析</h2>
@@ -913,14 +1194,18 @@ function renderMain() {
         </button>
       </div>
     `;
+    out.innerHTML = currentLang === 'zh-CN' ? toSimplified(welcomeHtml) : welcomeHtml;
     return;
   }
 
-  if (state.activeTab === 0) out.innerHTML = renderTabPersonality();
-  else if (state.activeTab === 1) out.innerHTML = renderTabPositionsAndStages();
-  else if (state.activeTab === 2) out.innerHTML = renderTabPeriods();
-  else if (state.activeTab === 3) out.innerHTML = renderTabHealthRx();
-  else if (state.activeTab === 4) out.innerHTML = renderTabCompatibility();
+  let html = '';
+  if (state.activeTab === 0) html = renderTabPersonality();
+  else if (state.activeTab === 1) html = renderTabPositionsAndStages();
+  else if (state.activeTab === 2) html = renderTabPeriods();
+  else if (state.activeTab === 3) html = renderTabHealthRx();
+  else if (state.activeTab === 4) html = renderTabCompatibility();
+
+  out.innerHTML = currentLang === 'zh-CN' ? toSimplified(html) : html;
 }
 
 // 分頁 ①：大師看性格與天賦
